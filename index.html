@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure home cloud</title>
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a secure network design project: a private personal cloud built with a Raspberry Pi 4 and Nextcloud on a home network. Visitors send packets through a live network map, switch firewall, VPN and HTTPS on and off, plan hardening controls, replay a trusted-domains fix, copy install commands, compare costs and take a quiz. Circuit-board green with gold traces, Nextcloud blue and raspberry red.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b2c'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='none' stroke='%23d9b44a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z' fill='%230082c9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday-technical: a student network project made into a hands-on lab site
+   IDEA the home network itself, drawn like a circuit board: traces, pads and a packet you send
+   PICTURE live star topology (internet, router, devices, firewall, Raspberry Pi) with switches and a travelling packet
+   COLOUR PCB green #0d3b2c ground, gold traces #d9b44a, Nextcloud blue #0082c9 for allowed, raspberry #c51a4a for blocked
+   TYPE IBM Plex Sans Arabic 700/400 for both scripts, IBM Plex Mono for commands
+   LAYOUT green hero band: title + figures across the top, network map + switch panel beneath; lab sections below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07160f);--ink:light-dark(#0f2a20,#e8f1ec);--mut:light-dark(#4a6358,#9db5aa);--pcb:#0d3b2c;--pcb2:#124a38;--gold:#d9b44a;--blue:light-dark(#0072b0,#3fa9e6);--red:light-dark(#c51a4a,#f0587f);--soft:light-dark(#eef5f1,#0d2219);--line:light-dark(#d5e3db,#1f3a2e);--card:light-dark(#fff,#0b1f16);--code:#0a1f17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] .e,html[lang=en] .a{display:none}
+h1,h2,h3{line-height:1.15;margin:0 0 .45em;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--blue)}
+code,pre,.mono{font-family:"IBM Plex Mono",monospace}
+code{overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:36px;height:36px}
+nav.scroll{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:14px}
+nav.scroll a:hover,nav.scroll a.on{background:var(--soft);color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.lang{flex:none;background:var(--ink);color:var(--bg);border:0;border-radius:999px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--pcb);color:#eef6f1;background-image:radial-gradient(circle at 12% 0%,#1a5a44 0,transparent 45%)}
+.hero p{color:#cfe3d8}
+.htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:22px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:10px 14px}
+.fg b{display:block;font-size:clamp(22px,3vw,32px);white-space:nowrap;color:var(--gold)}
+.fg span{font-size:14px;color:#cfe3d8}
+.lab{background:#082a1f;border:1px solid #1f5a45;border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg{direction:ltr}
+.lab svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:#e8f1ec;paint-order:stroke;stroke:#082a1f;stroke-width:4px}
+.panel{display:flex;flex-direction:column;gap:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:#ffffff0d;cursor:pointer;font-size:15px}
+.sw small{display:block;color:#9fc0b1;font-size:13px;line-height:1.3}
+.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#3b5a4e;position:relative;flex:none;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.sw input:checked{background:var(--gold)}
+.sw input:checked::after{inset-inline-start:21px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .btn{font-size:14px;padding:0 10px}
+.log{grid-column:1/-1;background:#00000040;border-radius:12px;padding:10px 14px;font-size:15px;min-height:52px;display:flex;gap:10px;align-items:center}
+.pill{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff1a}
+.pill.ok{background:#0082c9;color:#fff}.pill.bad{background:#c51a4a;color:#fff}.pill.warn{background:var(--gold);color:#1b1300}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin-bottom:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .k{font-size:13px;font-weight:700;color:var(--blue)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td.g{color:var(--blue);font-weight:500}td.r{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.stack{display:flex;flex-direction:column;gap:6px}
+.layer{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
+.layer[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
+.layer b{flex:1}
+.layer .n{font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.ctl{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.ctl input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
+.ctl small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-inline-start:6px;white-space:nowrap}
+.tag.d{background:#0082c922;color:var(--blue)}.tag.s{background:#d9b44a33;color:light-dark(#7a5a00,#e8c86a)}
+.thr{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.score{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;color:var(--blue)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.steps button{flex:none}
+.term{background:var(--code);color:#cdebd9;border-radius:14px;overflow:hidden;border:1px solid #1d4234}
+.term .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0f2c21;font-size:13px;color:#9fc0b1}
+.term pre{margin:0;padding:14px 16px;font-size:14px;line-height:1.6;overflow-x:auto;direction:ltr;text-align:left;white-space:pre}
+.term .cp{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #2c5a49;background:transparent;color:#cdebd9;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+.note{border-inline-start:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.tdl{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tdr{display:flex;gap:6px;align-items:center;direction:ltr}
+.tdr span{font:14px "IBM Plex Mono",monospace;color:var(--mut);width:3.6em;white-space:nowrap;flex:none}
+input[type=text],input[type=number]{font:16px "IBM Plex Mono",monospace;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.ncbox{border-radius:16px;padding:22px;text-align:center;background:#0082c9;color:#fff;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ncbox.bad{background:#2b4a5c}
+.ncbox .w{background:#fff;color:#14232d;border-radius:12px;padding:14px 18px;max-width:340px;font-size:15px}
+.ncbox .url{font:13px "IBM Plex Mono",monospace;opacity:.9;direction:ltr}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(320px,80%);scroll-snap-align:start;margin:0}
+.res{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res b{flex:none}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.inp label{font-size:14px;color:var(--mut)}
+.big{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1;white-space:nowrap}
+.road{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#qz{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}
+#thrbox{position:sticky;top:80px;align-self:start}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.q .opts{display:grid;gap:6px;margin-top:8px}
+.q .opts button{text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.q .opts button.y{border-color:var(--blue);background:#0082c91a}
+.q .opts button.n{border-color:var(--red);background:#c51a4a14}
+.q .ex{font-size:14px;color:var(--mut);margin-top:8px;min-height:1em}
+.refs li{margin-bottom:8px;font-size:15px}
+dialog{border:0;border-radius:14px;padding:8px;max-width:min(1000px,94vw);background:var(--card)}
+dialog::backdrop{background:#000c}
+dialog img{max-width:100%;max-height:80vh;display:block}
+dialog p{margin:6px 4px 0;font-size:14px;color:var(--mut)}
+.top-link{display:inline-block;margin-top:18px}
+.fig.cost{min-height:260px}
+.cost svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.htop{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fig.net{min-height:520px}.thr{grid-template-columns:minmax(0,1fr) 70px 40px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack-t thead{display:none}.stack-t tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack-t td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack-t td::before{content:attr(data-l);color:var(--mut);font-weight:500}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw input::after,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="#top" aria-label="PiCloud"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d3b2c"/><path d="M12 34 32 16l20 18v16H12z" fill="none" stroke="#d9b44a" stroke-width="4" stroke-linejoin="round"/><path d="M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z" fill="#0082c9"/></svg><span>PiCloud</span></a>
+<nav class="scroll" id="nav">
+<a href="#why"><span class="a">المشكلة</span><span class="e">Problem</span></a>
+<a href="#build"><span class="a">المتطلبات</span><span class="e">Requirements</span></a>
+<a href="#arch"><span class="a">المعمارية</span><span class="e">Architecture</span></a>
+<a href="#sec"><span class="a">الحماية</span><span class="e">Security</span></a>
+<a href="#install"><span class="a">التثبيت</span><span class="e">Install</span></a>
+<a href="#domains"><span class="a">النطاقات الموثوقة</span><span class="e">Trusted domains</span></a>
+<a href="#results"><span class="a">النتائج</span><span class="e">Results</span></a>
+<a href="#cost"><span class="a">التكلفة</span><span class="e">Cost</span></a>
+<a href="#next"><span class="a">الخلاصة</span><span class="e">Conclusion</span></a>
+<a href="#quiz"><span class="a">اختبر نفسك</span><span class="e">Quiz</span></a>
+</nav>
+<button class="btn lang" id="lang">English</button>
+</div></header>
+
+<section class="band hero" id="top"><div class="in">
+<div class="htop">
+<div>
+<h1><span class="a">سحابة شخصية آمنة تعمل من شبكة المنزل</span><span class="e">A secure personal cloud running on a home network</span></h1>
+<p><span class="a">تم بناء سحابة خاصة على Raspberry Pi 4 باستخدام Nextcloud وApache وMariaDB، تبقى بياناتها داخل الشبكة المنزلية ولا تعتمد على أي مزوّد خارجي. أرسل طلبًا عبر الخريطة وجرّب مفاتيح الحماية لترى أين يتوقف المهاجم.</span><span class="e">A private cloud was built on a Raspberry Pi 4 with Nextcloud, Apache and MariaDB. Its data stays inside the home network with no third-party provider. Send a request across the map and flip the security switches to see where an attacker is stopped.</span></p>
+</div>
+<div class="figs">
+<div class="fg"><b>0</b><span class="a">مزوّد سحابي خارجي</span><span class="e">third-party providers</span></div>
+<div class="fg"><b>3</b><span class="a">مستويات حماية</span><span class="e">security levels</span></div>
+<div class="fg"><b>4</b><span class="a">أنواع اختبار</span><span class="e">test types</span></div>
+<div class="fg"><b>32</b><span class="a">إصدار Nextcloud</span><span class="e">Nextcloud version</span></div>
+</div>
+</div>
+<div class="lab">
+<div class="fig net" id="net" role="img" aria-label="Home network map"></div>
+<div class="panel">
+<label class="sw"><span><span class="a">إعادة توجيه المنافذ</span><span class="e">Port forwarding</span><small class="a">فتح منفذ في الراوتر نحو الـPi</small><small class="e">Open a router port to the Pi</small></span><input type="checkbox" id="pf"></label>
+<label class="sw"><span><span class="a">جدار حماية ufw</span><span class="e">ufw firewall</span><small class="a">يسمح للشبكة المحلية فقط</small><small class="e">Allows the LAN only</small></span><input type="checkbox" id="fw"></label>
+<label class="sw"><span><span class="a">VPN (WireGuard)</span><span class="e">VPN (WireGuard)</span><small class="a">وصول عن بُعد بمفتاح</small><small class="e">Key-based remote access</small></span><input type="checkbox" id="vpn"></label>
+<label class="sw"><span>HTTPS / TLS<small class="a">تشفير الاتصال</small><small class="e">Encrypts traffic</small></span><input type="checkbox" id="tls"></label>
+<div class="acts">
+<button class="btn pri" id="goLan"><span class="a">طلب من هاتف المنزل</span><span class="e">Request from home phone</span></button>
+<button class="btn red" id="goNet"><span class="a">محاولة من الإنترنت</span><span class="e">Attempt from internet</span></button>
+</div>
+</div>
+<div class="log" id="log"></div>
+</div>
+</div></section>
+
+<section class="band" id="why"><div class="in grid2">
+<div>
+<h2><span class="a">السحابة العامة مريحة، لكن البيانات ليست في يدك</span><span class="e">Public clouds are convenient, but the data isn't in your hands</span></h2>
+<p><span class="a">تخزّن خدمات مثل Google Drive وDropbox وiCloud البيانات على خوادم مركزية تُعد هدفًا دائمًا للهجمات، ولا يستطيع المستخدم التحقق من طريقة تخزين بياناته أو من يصل إليها، إضافة إلى اشتراك يزداد مع زيادة المساحة. لذلك تم تصميم سحابة شخصية مستضافة ذاتيًا داخل المنزل بتكلفة منخفضة، تحافظ على السرية والسلامة والتوافر.</span><span class="e">Services such as Google Drive, Dropbox and iCloud keep data on centralised servers that are constant attack targets. Users cannot verify how their data is stored or who reaches it, and the subscription grows with the space. A low-cost, self-hosted personal cloud was therefore designed for the home, preserving confidentiality, integrity and availability.</span></p>
+<h3><span class="a">أهداف المشروع</span><span class="e">Project objectives</span></h3>
+<ul id="objs"></ul>
+</div>
+<div class="scroll">
+<table class="stack-t" id="cmp"></table>
+</div>
+</div></section>
+
+<section class="band alt" id="build"><div class="in">
+<h2><span class="a">سبع قطع عتاد وطبقة برمجيات واحدة متماسكة</span><span class="e">Seven pieces of hardware and one coherent software stack</span></h2>
+<div class="grid2">
+<div><h3><span class="a">العتاد</span><span class="e">Hardware</span></h3><div class="cards" id="hw"></div></div>
+<div><h3><span class="a">البرمجيات المستخدمة فعليًا</span><span class="e">Software actually used</span></h3><div class="stack" id="sw"></div><div class="card" id="swd" style="margin-top:10px"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="arch"><div class="in">
+<h2><span class="a">خمس طبقات، وكل طلب يمرّ بها جميعًا</span><span class="e">Five layers, and every request passes through all of them</span></h2>
+<p><span class="a">تمت إعادة رسم مخطط المعمارية (الشكل 1) بعد تصحيح الأخطاء الإملائية فيه. اختر طبقة لعرض مكوّناتها.</span><span class="e">The architecture diagram (Figure 1) was redrawn after its spelling errors were fixed. Pick a layer to see its parts.</span></p>
+<div class="grid2">
+<div class="stack" id="layers"></div>
+<div class="card" id="layd"></div>
+</div>
+<h3 style="margin-top:28px"><span class="a">مسار الطلب في ست خطوات</span><span class="e">The request path in six steps</span></h3>
+<div class="cards" id="flow"></div>
+</div></section>
+
+<section class="band alt" id="sec"><div class="in">
+<h2><span class="a">خطة التحصين: ما تم تطبيقه وما يُوصى بإضافته</span><span class="e">Hardening plan: what was applied and what should be added</span></h2>
+<p><span class="a">تبدأ القائمة بالضوابط التي ثبت تطبيقها في الاختبارات. فعّل الضوابط الموصى بها لترى كيف تُغطّى التهديدات.</span><span class="e">The list starts with the controls the tests showed in place. Switch on the recommended ones to see how each threat gets covered.</span></p>
+<div class="grid2">
+<div class="stack" id="ctls"></div>
+<div id="thrbox">
+<div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:8px"><div class="score" id="score">0%</div><div><b class="a">تغطية التهديدات</b><b class="e">Threat coverage</b><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn" id="cNow"><span class="a">الوضع الحالي</span><span class="e">As built</span></button><button class="btn" id="cAll"><span class="a">تفعيل الكل</span><span class="e">All on</span></button></div></div></div>
+<div id="thr"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="install"><div class="in">
+<h2><span class="a">خطوات التثبيت بعد تصحيح الأوامر</span><span class="e">Installation steps, with corrected commands</span></h2>
+<div class="steps" id="isteps" role="tablist"></div>
+<div class="grid2">
+<div><h3 id="ititle"></h3><p id="itext"></p><div class="term"><div class="hd"><span>bash · raspberrypi</span><button class="cp" id="copy"><span class="a">نسخ</span><span class="e">Copy</span></button></div><pre id="icode"></pre></div><div class="note" id="inote"></div></div>
+<div id="ishot"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="domains"><div class="in">
+<h2><span class="a">رسالة «نطاق غير موثوق» كانت خطأ إملائيًا في عنوان IP</span><span class="e">The "untrusted domain" warning came from a typo in an IP address</span></h2>
+<p><span class="a">يرفض Nextcloud أي عنوان غير مدرج في <code>trusted_domains</code>. في ملف الإعدادات الأصلي كُتب العنوان <code>192.166.1.21</code> بدل <code>192.168.1.21</code>، فظهر التحذير عند فتح الموقع من عنوان الـPi. عدّل القائمة أو العنوان وجرّب.</span><span class="e">Nextcloud refuses any host not listed in <code>trusted_domains</code>. The original config had <code>192.166.1.21</code> instead of <code>192.168.1.21</code>, so the warning appeared when the Pi was opened by its address. Edit the list or the address and try it.</span></p>
+<div class="grid2">
+<div>
+<label for="host" class="a">العنوان المكتوب في المتصفح</label><label for="host" class="e">Address typed in the browser</label>
+<input type="text" id="host" value="192.168.1.21" dir="ltr">
+<p style="margin:12px 0 0"><b>trusted_domains</b></p>
+<div class="tdl" id="tdl"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="tdAdd">+ <span class="a">إضافة</span><span class="e">Add</span></button><button class="btn" id="tdBefore"><span class="a">قبل التعديل</span><span class="e">Before fix</span></button><button class="btn pri" id="tdAfter"><span class="a">بعد التعديل</span><span class="e">After fix</span></button></div>
+</div>
+<div><div class="ncbox" id="nc"></div>
+<p class="cap"><span class="a">في التقرير تم تبديل الشكلين 16 و18: الشكل 18 يُظهر الحالة قبل التعديل (العنوان الخاطئ)، والشكل 16 يُظهرها بعده. تم أيضًا إخفاء قيم <code>passwordsalt</code> و<code>secret</code> لأنها أسرار لا يصح نشرها.</span><span class="e">Figures 16 and 18 were swapped in the report: Figure 18 shows the state before the fix (wrong address) and Figure 16 after it. The <code>passwordsalt</code> and <code>secret</code> values were also hidden, since they are secrets that should never be published.</span></p></div>
+</div>
+</div></section>
+
+<section class="band" id="results"><div class="in">
+<h2><span class="a">النظام اجتاز اختبارات الوظائف والأداء والأمان وسهولة الاستخدام</span><span class="e">The system passed functional, performance, security and usability tests</span></h2>
+<div class="tabs" id="rtabs" role="tablist"></div>
+<div class="grid2">
+<div><p id="rtext"></p><div id="rlist"></div></div>
+<div class="gal" id="rgal"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cost"><div class="in">
+<h2><span class="a">متى تصبح السحابة المنزلية أرخص من الاشتراك؟</span><span class="e">When does the home cloud become cheaper than a subscription?</span></h2>
+<p class="cap"><span class="a">القيم الافتراضية تقديرية لأغراض المقارنة، عدّلها حسب الأسعار الحالية.</span><span class="e">Default values are rough estimates for comparison; edit them to current prices.</span></p>
+<div class="grid2">
+<div>
+<div class="inp">
+<div><label for="hwc" class="a">تكلفة العتاد مرة واحدة (ريال)</label><label for="hwc" class="e">One-time hardware (SAR)</label><input type="number" id="hwc" value="650" min="0"></div>
+<div><label for="subc" class="a">الاشتراك الشهري (ريال)</label><label for="subc" class="e">Monthly subscription (SAR)</label><input type="number" id="subc" value="40" min="0"></div>
+<div><label for="watt" class="a">استهلاك الطاقة (واط)</label><label for="watt" class="e">Power draw (W)</label><input type="number" id="watt" value="6" min="0"></div>
+<div><label for="kwh" class="a">سعر الكيلوواط ساعة (ريال)</label><label for="kwh" class="e">Price per kWh (SAR)</label><input type="number" id="kwh" value="0.18" step="0.01" min="0"></div>
+</div>
+<p style="margin-top:16px"><span class="a">نقطة التعادل</span><span class="e">Break-even</span></p>
+<div class="big" id="be"></div>
+<p id="be2" class="cap"></p>
+</div>
+<div class="fig cost" id="costfig"></div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="in grid2">
+<div>
+<h2><span class="a">الخلاصة: الفكرة عملية، والوصول عن بُعد هو الخطوة التالية</span><span class="e">Conclusion: the idea works, and remote access is the next step</span></h2>
+<p><span class="a">أثبت المشروع إمكانية تشغيل سحابة شخصية في المنزل بتكلفة منخفضة: تم تحقيق التخزين والمشاركة الآمنة للملفات داخل الشبكة المحلية، وعمل النظام بسلاسة مع عدة أجهزة في الوقت نفسه، مع تأخير ملحوظ فقط عند رفع الملفات الكبيرة بسبب محدودية عتاد Raspberry Pi. أما الوصول من خارج المنزل فلم يُنفّذ بعد، ويُوصى بتنفيذه عبر VPN بدل فتح المنافذ.</span><span class="e">The project showed that a personal cloud can run at home at low cost: secure file storage and sharing were achieved inside the local network, and the system ran smoothly with several devices at once, slowing only on large uploads because of the Raspberry Pi's limited hardware. Access from outside the home has not been built yet and should use a VPN rather than open ports.</span></p>
+</div>
+<div><h3><span class="a">العمل المستقبلي</span><span class="e">Future work</span></h3><div class="road" id="road"></div></div>
+</div></section>
+
+<section class="band alt" id="quiz"><div class="in">
+<h2><span class="a">اختبر نفسك</span><span class="e">Test yourself</span></h2>
+<p><b id="qs"></b></p>
+<div class="cards" id="qz"></div>
+<h3 style="margin-top:32px"><span class="a">المراجع</span><span class="e">References</span></h3>
+<ol class="refs" dir="ltr" style="text-align:left">
+<li>Zhang, Q., Cheng, L., &amp; Boutaba, R. (2010). Cloud computing: State-of-the-art and research challenges. <i>Journal of Internet Services and Applications, 1</i>(1), 7–18.</li>
+<li>Mell, P., &amp; Grance, T. (2011). <i>The NIST definition of cloud computing</i> (NIST Special Publication 800-145). National Institute of Standards and Technology.</li>
+<li>Deng, S., Zhao, H., Huang, B., Zhang, C., Chen, F., Deng, Y., Yin, J., Dustdar, S., &amp; Zomaya, A. Y. (2024). Cloud-native computing: A survey from the perspective of services. <i>Proceedings of the IEEE, 112</i>(1), 12–46. <a href="https://arxiv.org/abs/2306.14402">arXiv:2306.14402</a></li>
+<li>Balram, G., Mythry, V., Vasudeva, G., &amp; Dattu, A. (2025). Personal/private cloud storage using Raspberry Pi. <i>Journal of Science, Computing and Engineering Research, 8</i>(2).</li>
+<li>Raspberry Pi Ltd. (2023). <i>Raspberry Pi documentation</i>. <a href="https://www.raspberrypi.com/documentation/">raspberrypi.com/documentation</a></li>
+<li>Nextcloud GmbH. (2025). <i>Nextcloud administration manual</i>. <a href="https://docs.nextcloud.com/server/latest/admin_manual/">docs.nextcloud.com</a></li>
+</ol>
+<a class="top-link" href="#top"><span class="a">العودة للأعلى</span><span class="e">Back to top</span></a>
+</div></section>
+
+<dialog id="dlg"><img id="dimg" alt=""><p id="dcap"></p></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let L='ar';
+try{L=localStorage.getItem('hc-lang')||'ar'}catch(e){}
+const T=o=>o[L];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const OBJ=[
+{ar:'تصميم وتنفيذ سحابة شخصية تعمل بالكامل لتخزين الملفات ومشاركتها والوصول إليها بأمان عبر الشبكة المنزلية.',en:'Design and build a fully working personal cloud to store, share and reach files securely over the home network.'},
+{ar:'حماية خصوصية البيانات وضمان تحكّم المستخدم بها عبر التشفير والمصادقة وصلاحيات الوصول.',en:'Protect data privacy and keep the user in control through encryption, authentication and access permissions.'},
+{ar:'توفير واجهة بسيطة يستخدمها أي شخص مهما كانت خبرته التقنية.',en:'Offer a simple interface anyone can use, whatever their technical skill.'},
+{ar:'إبقاء النظام منخفض التكلفة وقابلًا للتوسع باستخدام عتاد اقتصادي مثل Raspberry Pi.',en:'Keep the system affordable and extensible with low-cost hardware such as the Raspberry Pi.'},
+{ar:'اختبار السرعة والحماية وسهولة الاستخدام في ظروف واقعية.',en:'Test speed, protection and ease of use in real conditions.'}];
+const CMP=[
+{k:{ar:'التحكم بالبيانات',en:'Control of data'},p:{ar:'لدى المزوّد',en:'With the provider'},h:{ar:'لدى المستخدم بالكامل',en:'Fully with the user'}},
+{k:{ar:'التكلفة',en:'Cost'},p:{ar:'اشتراك شهري متزايد',en:'Growing monthly fee'},h:{ar:'عتاد لمرة واحدة + كهرباء',en:'One-time hardware + power'}},
+{k:{ar:'الخصوصية',en:'Privacy'},p:{ar:'تعتمد على ثقة بطرف ثالث',en:'Relies on trusting a third party'},h:{ar:'البيانات لا تغادر المنزل',en:'Data never leaves home'}},
+{k:{ar:'الوصول من الخارج',en:'Access from outside'},p:{ar:'متاح من أي مكان',en:'Anywhere'},h:{ar:'يحتاج VPN (عمل مستقبلي)',en:'Needs a VPN (future work)'},w:1},
+{k:{ar:'الصيانة والنسخ الاحتياطي',en:'Upkeep and backup'},p:{ar:'يتولاها المزوّد',en:'Handled by the provider'},h:{ar:'مسؤولية المستخدم',en:"The user's job"},w:1},
+{k:{ar:'الأداء',en:'Performance'},p:{ar:'بنية ضخمة',en:'Large infrastructure'},h:{ar:'جيد منزليًا، أبطأ مع الملفات الكبيرة',en:'Good at home, slower on big files'},w:1}];
+const HW=[
+{n:'Raspberry Pi 4 Model B',d:{ar:'الحاسب الرئيسي الذي يشغّل الخادم.',en:'The main computer that runs the server.'}},
+{n:{ar:'مزوّد طاقة 5V / 3A (USB-C)',en:'5V / 3A power supply (USB-C)'},d:{ar:'تيار مستقر لتشغيل متواصل.',en:'Stable current for non-stop running.'}},
+{n:{ar:'بطاقة microSD',en:'microSD card'},d:{ar:'تحمل نظام التشغيل وملفات الإعداد.',en:'Holds the OS and setup files.'}},
+{n:{ar:'كابل Micro-HDMI',en:'Micro-HDMI cable'},d:{ar:'للشاشة أثناء الإعداد الأول أو تتبّع الأخطاء.',en:'For a display during first setup or troubleshooting.'}},
+{n:{ar:'لوحة مفاتيح وفأرة USB',en:'USB keyboard and mouse'},d:{ar:'للإعداد المحلي قبل تفعيل الوصول عن بُعد.',en:'For local setup before remote access.'}},
+{n:{ar:'علبة بمروحة ومشتتات حرارة',en:'Case with fan and heatsinks'},d:{ar:'تمنع ارتفاع الحرارة عند التشغيل الطويل.',en:'Prevents overheating during long running.'}},
+{n:{ar:'كابل Ethernet',en:'Ethernet cable'},d:{ar:'اتصال سلكي ثابت وأسرع بالراوتر.',en:'Stable, faster wired link to the router.'}}];
+const SW=[
+{n:'Raspberry Pi OS',r:{ar:'نظام التشغيل',en:'Operating system'},d:{ar:'يوفّر خدمات النظام وإدارة الحزم والشبكة.',en:'Provides system services, packages and networking.'}},
+{n:'Nextcloud 32',r:{ar:'منصة السحابة',en:'Cloud platform'},d:{ar:'إدارة الملفات والمشاركة والمستخدمين؛ الإصدار 32.0.1 ظاهر في ملف الإعدادات.',en:'Files, sharing and users; version 32.0.1 appears in the config file.'}},
+{n:'Apache 2',r:{ar:'خادم الويب',en:'Web server'},d:{ar:'يستقبل طلبات HTTP/HTTPS ويمرّرها إلى PHP. (ذكر التقرير Nginx كبديل، لكن التنفيذ تم بـApache فقط).',en:'Receives HTTP/HTTPS requests and hands them to PHP. (The report listed Nginx as an option, but only Apache was used.)'}},
+{n:'PHP + extensions',r:{ar:'منطق التطبيق',en:'App runtime'},d:{ar:'يشغّل منطق Nextcloud: mysql وxml وmbstring وzip وcurl وgd وintl وbcmath وgmp.',en:'Runs Nextcloud logic: mysql, xml, mbstring, zip, curl, gd, intl, bcmath, gmp.'}},
+{n:'MariaDB 10.11',r:{ar:'قاعدة البيانات',en:'Database'},d:{ar:'تحفظ حسابات المستخدمين وبيانات الملفات الوصفية والإعدادات.',en:'Stores user accounts, file metadata and settings.'}},
+{n:'TLS · ufw · Fail2ban',r:{ar:'الحماية',en:'Security'},d:{ar:'تشفير الاتصال، جدار الحماية، وحظر محاولات التخمين.',en:'Encryption in transit, firewall and brute-force banning.'}},
+{n:'rsync · cron',r:{ar:'النسخ والمراقبة',en:'Backup and upkeep'},d:{ar:'نسخ احتياطي مجدول ومهام Nextcloud الخلفية.',en:'Scheduled backups and Nextcloud background jobs.'}}];
+let swSel=1;
+const LAY=[
+{n:{ar:'طبقة العتاد',en:'Hardware layer'},d:{ar:'Raspberry Pi 4 بمروحة تبريد، وبطاقة microSD لنظام التشغيل، وقرص USB أو SSD اختياري للملفات، واتصال Ethernet ثابت.',en:'Raspberry Pi 4 with a cooling fan, a microSD card for the OS, an optional USB HDD or SSD for files and a stable Ethernet link.'},c:['Raspberry Pi 4','microSD','USB SSD','Ethernet','Fan']},
+{n:{ar:'طبقة نظام التشغيل',en:'Operating system layer'},d:{ar:'Raspberry Pi OS (بواجهة أو بدونها) يقدّم خدمات النظام وإدارة الحزم والشبكة.',en:'Raspberry Pi OS (headless or desktop) for system services, packages and networking.'},c:['Raspberry Pi OS','apt','systemd']},
+{n:{ar:'طبقة التطبيقات',en:'Application layer'},d:{ar:'Nextcloud للملفات والخدمات، وApache لواجهة الويب، وPHP لمنطق الخادم، وMariaDB لحسابات المستخدمين والبيانات الوصفية والإعدادات. وتشمل واجهات WebDAV وREST والمهام الخلفية (cron).',en:'Nextcloud for files and services, Apache for the web interface, PHP for server logic and MariaDB for accounts, metadata and settings. Includes WebDAV and REST endpoints and cron background jobs.'},c:['Nextcloud','Apache','PHP','MariaDB','WebDAV','cron']},
+{n:{ar:'طبقة الشبكة',en:'Network layer'},d:{ar:'راوتر المنزل للتوجيه بشكل نجمي، وعنوان IP ثابت للـPi (192.168.1.21)، واسم مضيف محلي. لا يُكشف الخادم للإنترنت إلا بـVPN أو إعادة توجيه منافذ.',en:'The home router routes in a star layout, the Pi has a static IP (192.168.1.21) and a local hostname. The server is not exposed to the internet unless a VPN or port forwarding is added.'},c:['Router','Static IP','Local DNS','Wi-Fi / LAN']},
+{n:{ar:'طبقة الأمان',en:'Security layer'},d:{ar:'تشفير TLS، ومصادقة بكلمات مرور قوية، وصلاحيات الملفات والمجلدات، وجدار حماية يمنع الحركة الخارجية، وتحصين MariaDB وApache.',en:'TLS encryption, strong-password authentication, file and folder permissions, a firewall blocking outside traffic, and hardened MariaDB and Apache.'},c:['TLS','Auth','ACL','ufw','Fail2ban']}];
+let laySel=2;
+const FLOW=[
+{n:{ar:'المستخدم',en:'User'},d:{ar:'يفتح السحابة من المتصفح أو تطبيق الجوال.',en:'Opens the cloud in a browser or the mobile app.'}},
+{n:{ar:'التوجيه',en:'Routing'},d:{ar:'يوجّه راوتر المنزل الطلب داخليًا إلى الـPi.',en:'The home router forwards the request inside the LAN to the Pi.'}},
+{n:'Apache',d:{ar:'يستقبل طلب HTTP/HTTPS ويمرّره إلى PHP.',en:'Receives the HTTP/HTTPS request and passes it to PHP.'}},
+{n:'PHP + MariaDB',d:{ar:'ينفّذ منطق Nextcloud ويستعلم قاعدة البيانات عند الحاجة.',en:'Runs Nextcloud logic and queries the database when needed.'}},
+{n:{ar:'التخزين',en:'Storage'},d:{ar:'تُقرأ الملفات أو تُكتب في مجلد البيانات على microSD أو القرص الخارجي.',en:'Files are read or written in the data folder on microSD or the external drive.'}},
+{n:{ar:'الاستجابة',en:'Response'},d:{ar:'تعود النتيجة إلى جهاز المستخدم داخل الشبكة نفسها.',en:'The result returns to the user device on the same network.'}}];
+
+const THR=[
+{id:'eav',ar:'التنصّت على الشبكة المحلية',en:'Eavesdropping on the LAN'},
+{id:'bru',ar:'تخمين كلمات المرور',en:'Password guessing'},
+{id:'exp',ar:'الانكشاف على الإنترنت',en:'Internet exposure'},
+{id:'host',ar:'طلبات من عناوين غير موثوقة',en:'Requests from untrusted hosts'},
+{id:'xu',ar:'وصول مستخدم لملفات غيره',en:"A user reading others' files"},
+{id:'loss',ar:'فقدان البيانات (تلف بطاقة microSD)',en:'Data loss (microSD failure)'},
+{id:'disk',ar:'سرقة القرص أو الجهاز',en:'Stolen disk or device'}];
+const CTL=[
+{id:'auth',on:1,ar:'تسجيل دخول بكلمة مرور',en:'Password login',s:{ar:'رُفضت كلمات المرور الخاطئة في الاختبار.',en:'Wrong passwords were rejected in tests.'},t:['bru','xu']},
+{id:'iso',on:1,ar:'عزل ملفات كل مستخدم',en:'Per-user file isolation',s:{ar:'مُنع الوصول لملفات مستخدم آخر.',en:'Access to another user\'s files was denied.'},t:['xu']},
+{id:'td',on:1,ar:'قائمة trusted_domains',en:'trusted_domains list',s:{ar:'رُفضت العناوين غير المدرجة.',en:'Unlisted hosts were refused.'},t:['host']},
+{id:'lan',on:1,ar:'وصول محلي فقط',en:'LAN-only access',s:{ar:'لا منافذ مفتوحة على الراوتر.',en:'No ports opened on the router.'},t:['exp']},
+{id:'mdb',on:1,ar:'mysql_secure_installation',en:'mysql_secure_installation',s:{ar:'كلمة مرور root وحذف المستخدم المجهول.',en:'Root password set, anonymous user removed.'},t:['xu']},
+{id:'tls',on:0,ar:'HTTPS / TLS',en:'HTTPS / TLS',s:{ar:'الاختبارات تمت عبر HTTP؛ التفعيل مطلوب.',en:'Tests ran over HTTP; needs enabling.'},t:['eav','bru']},
+{id:'ufw',on:0,ar:'جدار حماية ufw',en:'ufw firewall',s:{ar:'السماح بالمنافذ 22 و443 من الشبكة المحلية فقط.',en:'Allow 22 and 443 from the LAN only.'},t:['exp','host']},
+{id:'f2b',on:0,ar:'Fail2ban',en:'Fail2ban',s:{ar:'حظر العنوان بعد محاولات فاشلة متكررة.',en:'Bans an address after repeated failures.'},t:['bru']},
+{id:'mfa',on:0,ar:'التحقق بخطوتين (TOTP)',en:'Two-factor login (TOTP)',s:{ar:'تطبيق two-factor في Nextcloud.',en:'Nextcloud two-factor app.'},t:['bru']},
+{id:'sse',on:0,ar:'التشفير من جهة الخادم',en:'Server-side encryption',s:{ar:'يحمي الملفات المخزّنة على القرص.',en:'Protects files stored on disk.'},t:['disk']},
+{id:'bak',on:0,ar:'نسخ احتياطي 3-2-1 (rsync)',en:'3-2-1 backups (rsync)',s:{ar:'نسخة على قرص آخر ونسخة خارج المنزل.',en:'A copy on another disk and one off-site.'},t:['loss','disk']},
+{id:'ssd',on:0,ar:'البيانات على SSD خارجي',en:'Data on an external SSD',s:{ar:'أكثر تحمّلًا للكتابة من microSD.',en:'Handles writes better than microSD.'},t:['loss']},
+{id:'vpn',on:0,ar:'VPN بدل فتح المنافذ',en:'VPN instead of open ports',s:{ar:'WireGuard للوصول عن بُعد.',en:'WireGuard for remote access.'},t:['exp','eav']},
+{id:'upd',on:0,ar:'تحديثات أمنية تلقائية',en:'Automatic security updates',s:{ar:'unattended-upgrades وتحديث Nextcloud.',en:'unattended-upgrades and Nextcloud updates.'},t:['exp']}];
+const cstate={};const asBuilt=()=>CTL.forEach(c=>cstate[c.id]=!!c.on);asBuilt();
+
+const ST=[
+{n:{ar:'تثبيت الحزم',en:'Install packages'},d:{ar:'تم تحديث النظام وتثبيت Apache وMariaDB وPHP مع الإضافات التي يحتاجها Nextcloud.',en:'The system was updated and Apache, MariaDB and PHP were installed with the extensions Nextcloud needs.'},c:`sudo apt update && sudo apt upgrade -y
+sudo apt install apache2 mariadb-server libapache2-mod-php -y
+sudo apt install php php-mysql php-xml php-mbstring php-zip \\
+  php-curl php-gd php-intl php-bcmath php-gmp php-apcu php-imagick -y`,x:{ar:'تمت إضافة php-apcu وphp-imagick لأن Nextcloud يوصي بهما للتخزين المؤقت ومعالجة الصور.',en:'php-apcu and php-imagick were added because Nextcloud recommends them for caching and image previews.'},f:2},
+{n:{ar:'تأمين قاعدة البيانات',en:'Secure the database'},d:{ar:'تم تشغيل mysql_secure_installation ثم إنشاء قاعدة بيانات ومستخدم خاص بـNextcloud.',en:'mysql_secure_installation was run, then a database and a dedicated Nextcloud user were created.'},c:`sudo mysql_secure_installation
+sudo mysql -e "CREATE DATABASE nextcloud CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE USER 'nextclouduser'@'localhost' IDENTIFIED BY 'StrongPasswordHere';
+GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextclouduser'@'localhost';
+FLUSH PRIVILEGES;"`,x:{ar:'خطوة إنشاء قاعدة البيانات والمستخدم كانت ناقصة في التقرير، مع أن ملف الإعدادات يُظهر المستخدم nextclouduser.',en:'Creating the database and user was missing from the report, although the config file shows the nextclouduser account.'},f:2},
+{n:{ar:'تنزيل Nextcloud وفك ضغطه',en:'Download and extract'},d:{ar:'تم تنزيل الحزمة الرسمية وفك ضغطها داخل مجلد Apache ومنح ملكيتها لمستخدم الويب.',en:'The official package was downloaded, extracted into the Apache folder and owned by the web user.'},c:`cd /tmp
+wget https://download.nextcloud.com/server/releases/latest.tar.bz2
+sudo tar -xjf latest.tar.bz2 -C /var/www/html/
+sudo chown -R www-data:www-data /var/www/html/nextcloud
+sudo a2enmod rewrite headers env dir mime
+sudo systemctl restart apache2`,x:{ar:'تم تصحيح المسار إلى /var/www/html/ ليطابق ملف الإعدادات والرابط http://localhost/nextcloud، وإضافة خطوة التنزيل ووحدات Apache.',en:'The path was corrected to /var/www/html/ to match the config file and http://localhost/nextcloud, and the download step and Apache modules were added.'},f:3},
+{n:{ar:'معالج التثبيت',en:'Web installer'},d:{ar:'من المتصفح تم إنشاء حساب المدير وإدخال بيانات قاعدة MariaDB ومجلد البيانات.',en:'In the browser the admin account was created and the MariaDB details and data folder were entered.'},c:`# open in a browser on the Pi
+http://localhost/nextcloud
+# or from another device on the LAN
+http://192.168.1.21/nextcloud`,x:{ar:'يُفضّل وضع مجلد البيانات خارج مجلد الويب (مثل /srv/nextcloud-data) أو على قرص SSD خارجي.',en:'Placing the data folder outside the web root (e.g. /srv/nextcloud-data) or on an external SSD is preferred.'},f:4},
+{n:{ar:'التطبيقات الموصى بها',en:'Recommended apps'},d:{ar:'عرض Nextcloud تطبيقات اختيارية مثل التقويم وجهات الاتصال والملاحظات والمكتب.',en:'Nextcloud offered optional apps such as Calendar, Contacts, Notes and Office.'},c:`sudo -u www-data php /var/www/html/nextcloud/occ app:list
+sudo -u www-data php /var/www/html/nextcloud/occ app:enable calendar`,x:{ar:'يمكن تثبيت التطبيقات لاحقًا من الواجهة أو بأمر occ.',en:'Apps can be added later from the UI or with occ.'},f:5},
+{n:{ar:'التحقق من الخدمات',en:'Verify services'},d:{ar:'تم التأكد من عمل Apache وMariaDB وصلاحيات الملفات، ثم ظهرت لوحة Nextcloud.',en:'Apache, MariaDB and file permissions were checked, then the Nextcloud dashboard appeared.'},c:`systemctl status apache2
+systemctl status mariadb
+sudo -u www-data php /var/www/html/nextcloud/occ status`,x:{ar:'ظهر في الشكل 11 تحذير من Apache فتمت إعادة تشغيله (الشكل 12) ثم عادت الخدمة للعمل.',en:'Figure 11 showed an Apache warning, so it was restarted (Figure 12) and the service came back.'},f:6},
+{n:{ar:'التحصين (موصى به)',en:'Hardening (recommended)'},d:{ar:'أوامر الضوابط التي ذكرها التقرير ولم يوثّق تنفيذها: HTTPS وجدار الحماية وFail2ban والمهام الخلفية.',en:'Commands for controls the report named but did not document: HTTPS, firewall, Fail2ban and background jobs.'},c:`sudo a2enmod ssl && sudo a2ensite default-ssl && sudo systemctl reload apache2
+sudo apt install ufw fail2ban -y
+sudo ufw default deny incoming
+sudo ufw allow from 192.168.1.0/24 to any port 443 proto tcp
+sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp
+sudo ufw enable
+sudo -u www-data php /var/www/html/nextcloud/occ background:cron`,x:{ar:'شهادة default-ssl موقّعة ذاتيًا تكفي للشبكة المحلية؛ للوصول الخارجي تُستخدم شهادة Let\'s Encrypt مع VPN.',en:'The self-signed default-ssl certificate is enough on the LAN; external access would use a Let\'s Encrypt certificate with a VPN.'},f:null}];
+let stSel=0;
+
+const FIGS={2:{ar:'تثبيت وتأمين MariaDB',en:'Installing and securing MariaDB'},3:{ar:'فك ضغط ملفات Nextcloud',en:'Extracting Nextcloud files'},4:{ar:'معالج التثبيت: حساب المدير وقاعدة البيانات',en:'Installer: admin account and database'},5:{ar:'شاشة التطبيقات الموصى بها',en:'Recommended apps screen'},6:{ar:'لوحة Nextcloud بعد نجاح التثبيت',en:'Nextcloud dashboard after install'},7:{ar:'الدخول إلى لوحة التحكم',en:'Reaching the dashboard'},8:{ar:'إنشاء مجلد جديد',en:'Creating a new folder'},9:{ar:'رفع الملفات',en:'Uploading files'},10:{ar:'الملفات بعد رفعها',en:'Files after upload'},11:{ar:'فحص حالة Apache',en:'Checking Apache status'},12:{ar:'إعادة تشغيل Apache بعد التحذير',en:'Restarting Apache after the warning'},13:{ar:'التحقق من عمل MariaDB',en:'Checking MariaDB is running'},14:{ar:'الوصول من جهازين في الوقت نفسه',en:'Two devices at the same time'},15:{ar:'فتح config.php بمحرر nano',en:'Opening config.php in nano'},16:{ar:'بعد التعديل: العنوان الصحيح 192.168.1.21 (الأسرار مخفية)',en:'After the fix: correct 192.168.1.21 (secrets hidden)'},17:{ar:'تحذير «الوصول عبر نطاق غير موثوق»',en:'"Access through untrusted domain" warning'},18:{ar:'قبل التعديل: العنوان الخاطئ 192.166.1.21 (الأسرار مخفية)',en:'Before the fix: wrong 192.166.1.21 (secrets hidden)'}};
+const RES=[
+{n:{ar:'الوظائف',en:'Functional'},d:{ar:'تم التحقق من قدرة المستخدمين على رفع الملفات وتنزيلها ومشاركتها داخل الشبكة المحلية، من حاسب محمول وهاتف ولوح.',en:'Users could upload, download and share files inside the LAN from a laptop, phone and tablet.'},r:[[1,{ar:'فتح صفحة الدخول والوصول للوحة التحكم',en:'Open the login page and reach the dashboard'}],[1,{ar:'إنشاء مجلدات جديدة',en:'Create new folders'}],[1,{ar:'رفع صور ومستندات بأنواع مختلفة',en:'Upload photos and documents of several types'}],[1,{ar:'تنزيل الملفات دون أخطاء',en:'Download files without errors'}],[1,{ar:'التنقل بين الصفحات بسلاسة',en:'Move between pages smoothly'}]],f:[7,8,9,10]},
+{n:{ar:'الأداء',en:'Performance'},d:{ar:'كانت الاستجابة سريعة مع الصور والمستندات العادية. استغرق رفع الملفات الكبيرة وقتًا أطول بسبب محدودية عتاد Raspberry Pi، دون تجمّد أو توقف.',en:'Response was quick with ordinary photos and documents. Large uploads took longer because of the Raspberry Pi hardware, with no freezing or stopping.'},r:[[1,{ar:'تصفّح سريع للملفات العادية',en:'Fast browsing of ordinary files'}],[2,{ar:'تأخير مع الملفات الكبيرة (متوقع)',en:'Slower with large files (expected)'}],[1,{ar:'جلستان متزامنتان دون أثر واضح',en:'Two sessions at once with no clear impact'}]],f:[14,11,12,13]},
+{n:{ar:'الأمان',en:'Security'},d:{ar:'طُلب اسم المستخدم وكلمة المرور قبل الوصول، ورُفضت كلمات المرور الخاطئة، ومُنع كل مستخدم من ملفات غيره، ورُفضت العناوين غير الموثوقة. أما HTTPS فلم يُفعّل أثناء الاختبار، إذ يظهر في الشكل 17 الاتصال عبر HTTP «غير آمن».',en:'A username and password were required, wrong passwords were rejected, each user was kept out of others\' files and untrusted hosts were refused. HTTPS was not enabled during testing: Figure 17 shows a "Not Secure" HTTP connection.'},r:[[1,{ar:'رفض كلمات المرور الخاطئة',en:'Wrong passwords rejected'}],[1,{ar:'عزل ملفات المستخدمين',en:'User files isolated'}],[1,{ar:'الوصول من الشبكة المحلية فقط',en:'Reachable from the LAN only'}],[1,{ar:'حماية trusted_domains',en:'trusted_domains protection'}],[0,{ar:'تشفير HTTPS (لم يُفعّل بعد)',en:'HTTPS encryption (not yet enabled)'}]],f:[17,18,15,16]},
+{n:{ar:'سهولة الاستخدام',en:'Usability'},d:{ar:'جرّب مستخدمون غير تقنيين الواجهة، وأفادوا بأنها سهلة التعلّم والاستخدام وتمنحهم تحكمًا ببياناتهم دون خدمات خارجية.',en:'Non-technical testers tried the interface and found it easy to learn and use, giving them control of their data without outside services.'},r:[[1,{ar:'واجهة واضحة لغير التقنيين',en:'Clear interface for non-technical users'}],[1,{ar:'تحكم كامل بالبيانات',en:'Full control of data'}]],f:[6,5]}];
+let rSel=0;
+const ROAD=[
+{ar:'VPN (WireGuard) للوصول الآمن من خارج المنزل',en:'A VPN (WireGuard) for safe access from outside'},
+{ar:'تفعيل HTTPS بشهادة والتحقق بخطوتين',en:'HTTPS with a certificate and two-factor login'},
+{ar:'نسخ احتياطي تلقائي بقاعدة 3-2-1',en:'Automatic 3-2-1 backups'},
+{ar:'توسعة التخزين بـSSD أو RAID',en:'More storage with SSD or RAID'},
+{ar:'الترقية إلى Raspberry Pi 5 أو حاسب مصغّر',en:'Upgrade to a Raspberry Pi 5 or mini-PC'}];
+const QZ=[
+{q:{ar:'لماذا ظهرت رسالة «الوصول عبر نطاق غير موثوق»؟',en:'Why did "Access through untrusted domain" appear?'},o:[{ar:'لأن العنوان لم يكن ضمن trusted_domains',en:'The address was not in trusted_domains'},{ar:'لأن قاعدة البيانات متوقفة',en:'The database was down'},{ar:'لأن كلمة المرور خاطئة',en:'The password was wrong'}],a:0,x:{ar:'كُتب 192.166.1.21 بدل 192.168.1.21.',en:'192.166.1.21 was typed instead of 192.168.1.21.'}},
+{q:{ar:'أي مكوّن يحفظ حسابات المستخدمين والبيانات الوصفية؟',en:'Which part stores accounts and metadata?'},o:[{ar:'Apache',en:'Apache'},{ar:'MariaDB',en:'MariaDB'},{ar:'الراوتر',en:'The router'}],a:1,x:{ar:'MariaDB هي قاعدة بيانات Nextcloud.',en:'MariaDB is the Nextcloud database.'}},
+{q:{ar:'ما الذي يحمي كلمة المرور من التنصّت داخل الشبكة؟',en:'What protects passwords from sniffing on the LAN?'},o:[{ar:'Fail2ban',en:'Fail2ban'},{ar:'التشفير من جهة الخادم',en:'Server-side encryption'},{ar:'HTTPS / TLS',en:'HTTPS / TLS'}],a:2,x:{ar:'TLS يشفّر البيانات أثناء النقل، والتشفير من جهة الخادم يحمي البيانات المخزّنة.',en:'TLS encrypts data in transit; server-side encryption protects stored data.'}},
+{q:{ar:'ما الطريقة الأكثر أمانًا للوصول من خارج المنزل؟',en:'What is the safest way in from outside?'},o:[{ar:'فتح المنفذ 80 في الراوتر',en:'Open port 80 on the router'},{ar:'VPN مثل WireGuard',en:'A VPN such as WireGuard'},{ar:'تعطيل جدار الحماية',en:'Turn the firewall off'}],a:1,x:{ar:'الـVPN لا يكشف واجهة Nextcloud للإنترنت.',en:'A VPN keeps the Nextcloud interface off the internet.'}},
+{q:{ar:'ماذا يفعل Fail2ban؟',en:'What does Fail2ban do?'},o:[{ar:'يحظر العنوان بعد محاولات دخول فاشلة متكررة',en:'Bans an address after repeated failed logins'},{ar:'يشفّر الملفات',en:'Encrypts files'},{ar:'ينسخ البيانات احتياطيًا',en:'Backs up data'}],a:0,x:{ar:'يقرأ السجلات ويحظر المصادر المشبوهة مؤقتًا.',en:'It reads logs and temporarily bans suspicious sources.'}}];
+const qa={};
+
+/* ---------- network map ---------- */
+const net=$('#net');
+const sw={pf:$('#pf'),fw:$('#fw'),vpn:$('#vpn'),tls:$('#tls')};
+let pkt=null,anim=0,P={};
+const NODES=[
+{id:'inet',ar:'الإنترنت',en:'Internet',w:[.08,.5],n:[.5,.06]},
+{id:'router',ar:'راوتر المنزل',en:'Home router',w:[.4,.5],n:[.5,.38]},
+{id:'laptop',ar:'حاسب محمول',en:'Laptop',w:[.26,.13],n:[.15,.24]},
+{id:'phone',ar:'هاتف',en:'Phone',w:[.54,.13],n:[.85,.24]},
+{id:'tablet',ar:'لوح',en:'Tablet',w:[.4,.88],n:[.15,.56]},
+{id:'fwl',ar:'جدار الحماية',en:'Firewall',w:[.64,.5],n:[.5,.64]},
+{id:'pi',ar:'Raspberry Pi · Nextcloud',en:'Raspberry Pi · Nextcloud',w:[.86,.5],n:[.5,.88]}];
+const ico={
+inet:'<g fill="#2b4a5c"><circle cx="-10" cy="4" r="12"/><circle cx="6" cy="-4" r="15"/><circle cx="18" cy="6" r="10"/><rect x="-22" y="4" width="50" height="12" rx="6"/></g>',
+router:'<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#1d5c47" stroke="#d9b44a"/><path d="M-14-8v-14M14-8v-14" stroke="#d9b44a" stroke-width="3"/><circle cx="-12" cy="2" r="2.5" fill="#7ee0a6"/><circle cx="-4" cy="2" r="2.5" fill="#7ee0a6"/>',
+laptop:'<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#123d30" stroke="#9fc0b1"/><path d="M-24 10h48l-4 6h-40z" fill="#9fc0b1"/>',
+phone:'<rect x="-10" y="-18" width="20" height="36" rx="4" fill="#123d30" stroke="#9fc0b1"/><circle cy="12" r="2" fill="#9fc0b1"/>',
+tablet:'<rect x="-16" y="-20" width="32" height="40" rx="4" fill="#123d30" stroke="#9fc0b1"/><circle cy="15" r="2" fill="#9fc0b1"/>',
+fwl:'<path d="M0-22 18-14v10c0 12-8 20-18 25C-10 16-18 8-18-4v-10z"/>',
+pi:'<rect x="-30" y="-20" width="60" height="40" rx="5" fill="#1b7a4f" stroke="#d9b44a"/><rect x="-18" y="-10" width="16" height="16" fill="#0b2b20"/><rect x="6" y="-12" width="18" height="10" fill="#c9ced1"/><rect x="6" y="2" width="18" height="10" fill="#c9ced1"/><g fill="#d9b44a">'+Array.from({length:10},(_,i)=>`<rect x="${-26+i*5}" y="-18" width="2.5" height="3"/>`).join('')+'</g>'};
+function pos(W,H){const narrow=W<560;const o={};NODES.forEach(n=>{const p=narrow?n.n:n.w;o[n.id]=[p[0]*W,p[1]*H]});return o}
+function drawNet(){
+const W=net.clientWidth,H=net.clientHeight;if(!W)return;P=pos(W,H);
+const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
+const ln=(a,b,st)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" ${st}/>`;
+let s=`<svg viewBox="0 0 ${W} ${H}">`;
+s+=`<g stroke-linecap="round">`;
+s+=ln('laptop','router','stroke="#d9b44a" stroke-width="3"')+ln('phone','router','stroke="#d9b44a" stroke-width="3" stroke-dasharray="2 7"')+ln('tablet','router','stroke="#d9b44a" stroke-width="3" stroke-dasharray="2 7"');
+s+=ln('router','fwl','stroke="#d9b44a" stroke-width="4"')+ln('fwl','pi',`stroke="${tls?'#3fa9e6':'#d9b44a'}" stroke-width="4"`);
+s+=ln('inet','router',pf?'stroke="#f0587f" stroke-width="4"':'stroke="#5b7a6d" stroke-width="2" stroke-dasharray="6 6"');
+if(vpn){const a=P.inet,b=P.router,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*14,oy=dx/l*14;s+=`<line x1="${a[0]+ox}" y1="${a[1]+oy}" x2="${b[0]+ox}" y2="${b[1]+oy}" stroke="#3fa9e6" stroke-width="7" stroke-opacity=".55"/>`;}
+s+=`</g>`;
+NODES.forEach(n=>{const[x,y]=P[n.id];let g=ico[n.id];if(n.id==='fwl')g=`<g fill="${fw?'#d9b44a':'#3b5a4e'}" stroke="${fw?'#fff3c4':'#5b7a6d'}" stroke-width="1.5">${g}</g>`;
+const ly=n.id==='inet'||n.id==='laptop'||n.id==='phone'?-34:(n.id==='pi'?40:34);
+s+=`<g transform="translate(${x} ${y})">${g}</g><text x="${x}" y="${y+ly}" text-anchor="middle">${esc(n[L])}</text>`});
+const mid=(a,b,t)=>[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2];
+let m=mid('inet','router');s+=`<text x="${m[0]}" y="${m[1]+(W<560?0:-12)}" text-anchor="middle" style="font-size:12px;fill:${pf?'#f0587f':'#9fc0b1'}">${esc(pf?(L==='ar'?'منفذ مفتوح':'port open'):(L==='ar'?'NAT يحجب':'NAT blocks'))}</text>`;
+if(vpn){s+=`<text x="${m[0]}" y="${m[1]+(W<560?18:26)}" text-anchor="middle" style="font-size:12px;fill:#3fa9e6">WireGuard</text>`}
+m=mid('fwl','pi');s+=`<text x="${m[0]}" y="${m[1]-14}" text-anchor="middle" style="font-size:12px;fill:${tls?'#3fa9e6':'#d9b44a'}">${tls?'HTTPS':'HTTP'}</text>`;
+s+=`<circle id="pkt" r="8" fill="#fff" stroke="#3fa9e6" stroke-width="4" style="display:none"/></svg>`;
+net.innerHTML=s;pkt=net.querySelector('#pkt');
+}
+const roNet=new ResizeObserver(drawNet);roNet.observe(net);
+const logEl=$('#log');
+function log(cls,txt){logEl.innerHTML=`<span class="pill ${cls}">${esc(cls==='ok'?(L==='ar'?'سليم':'OK'):cls==='bad'?(L==='ar'?'خطر':'Risk'):cls==='warn'?(L==='ar'?'تنبيه':'Note'):(L==='ar'?'جارٍ':'Running'))}</span><span>${esc(txt)}</span>`}
+function status(){
+const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
+if(pf&&!fw)return['bad',L==='ar'?'المنفذ مفتوح ولا يوجد جدار حماية: واجهة Nextcloud مكشوفة لأي شخص على الإنترنت'+(tls?'.':' وكلمات المرور تُرسل دون تشفير.'):'A port is open with no firewall: the Nextcloud login is exposed to the whole internet'+(tls?'.':' and passwords travel unencrypted.')];
+if(pf&&fw)return['warn',L==='ar'?'المنفذ مفتوح لكن ufw يقبل الشبكة المحلية فقط، فلا فائدة من فتحه. أغلقه واستخدم VPN.':'A port is open but ufw only accepts the LAN, so it gains nothing. Close it and use a VPN.'];
+if(!tls)return['warn',L==='ar'?'الوصول محلي فقط كما في المشروع، لكن الاتصال عبر HTTP؛ أي جهاز على الشبكة نفسها يستطيع التنصّت.':'LAN-only as built, but over HTTP: any device on the same network could sniff it.'];
+if(vpn)return['ok',L==='ar'?'محلي ومشفّر، والوصول من الخارج عبر نفق VPN بمفتاح فقط.':'Local and encrypted; outside access only through a key-based VPN tunnel.'];
+return['ok',L==='ar'?'محلي ومشفّر: لا يصل إليه أحد من خارج المنزل.':'Local and encrypted: nobody outside the home can reach it.']}
+function showStatus(){const[c,t]=status();log(c,t)}
+function run(path,steps,end){
+cancelAnimationFrame(anim);if(!pkt)return;pkt.style.display='';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seg=reduce?1:650;let i=0,t0=null;
+const frame=ts=>{if(t0===null){t0=ts;if(steps[i])log('',steps[i])}
+const k=Math.min(1,(ts-t0)/seg);const a=P[path[i]],b=P[path[i+1]];
+pkt.setAttribute('cx',a[0]+(b[0]-a[0])*k);pkt.setAttribute('cy',a[1]+(b[1]-a[1])*k);
+if(k>=1){i++;t0=null;if(i>=path.length-1){end();return}}
+anim=requestAnimationFrame(frame)};anim=requestAnimationFrame(frame)}
+$('#goLan').onclick=()=>{drawNet();pkt.setAttribute('stroke','#3fa9e6');
+const s=L==='ar'?['الهاتف يرسل الطلب إلى الراوتر','الراوتر يوجّهه داخليًا إلى الـPi','Apache ← PHP ← MariaDB ← مجلد البيانات','تعود الاستجابة إلى الهاتف']:['The phone sends the request to the router','The router forwards it inside the LAN','Apache → PHP → MariaDB → data folder','The response returns to the phone'];
+run(['phone','router','fwl','pi','router','phone'],[s[0],s[1],s[1],s[2],s[3]],()=>{const tls=sw.tls.checked;log(tls?'ok':'warn',L==='ar'?(tls?'تم تقديم الملف عبر HTTPS داخل المنزل.':'تم تقديم الملف، لكن عبر HTTP غير المشفّر.'):(tls?'File served over HTTPS inside the home.':'File served, but over unencrypted HTTP.'))})};
+$('#goNet').onclick=()=>{drawNet();pkt.setAttribute('stroke','#f0587f');
+const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
+const s0=L==='ar'?'مهاجم يرسل طلبًا إلى عنوان المنزل العام':'An attacker sends a request to the home\'s public address';
+if(!pf){run(['inet','router'],[s0],()=>log('ok',L==='ar'?(vpn?'توقّف عند الراوتر: لا منافذ مفتوحة، ونفق VPN يقبل فقط من يملك المفتاح.':'توقّف عند الراوتر: لا توجد منافذ مفتوحة، فالـNAT يسقط الطلب.'):(vpn?'Stopped at the router: no open ports, and the VPN only admits key holders.':'Stopped at the router: no open ports, so NAT drops it.')));return}
+if(fw){run(['inet','router','fwl'],[s0,L==='ar'?'المنفذ مفتوح، يمرّ إلى الـPi':'Port open, passing to the Pi'],()=>log('ok',L==='ar'?'حجبه ufw: المصدر ليس من الشبكة المحلية.':'Blocked by ufw: the source is not on the LAN.'));return}
+run(['inet','router','fwl','pi'],[s0,L==='ar'?'المنفذ مفتوح، يمرّ إلى الـPi':'Port open, passing to the Pi',L==='ar'?'لا جدار حماية':'No firewall'],()=>log('bad',L==='ar'?(tls?'وصل إلى صفحة الدخول. الحماية الآن كلمة المرور فقط؛ أضف Fail2ban والتحقق بخطوتين أو أغلق المنفذ.':'وصل إلى صفحة الدخول عبر HTTP: كلمات المرور مكشوفة وقابلة للتخمين.'):(tls?'Reached the login page. Only the password protects it now; add Fail2ban and 2FA or close the port.':'Reached the login page over HTTP: passwords exposed and guessable.')))};
+Object.values(sw).forEach(i=>i.addEventListener('change',()=>{cancelAnimationFrame(anim);drawNet();showStatus()}));
+
+/* ---------- static renders ---------- */
+function renderAll(){
+$('#objs').innerHTML=OBJ.map(o=>`<li>${esc(T(o))}</li>`).join('');
+const h=L==='ar'?['المعيار','السحابة العامة','السحابة المنزلية']:['Criterion','Public cloud','Home cloud'];
+$('#cmp').innerHTML=`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+CMP.map(r=>`<tr><td data-l="${h[0]}"><b>${esc(T(r.k))}</b></td><td data-l="${h[1]}">${esc(T(r.p))}</td><td data-l="${h[2]}" class="${r.w?'':'g'}">${esc(T(r.h))}</td></tr>`).join('')+'</tbody>';
+$('#hw').innerHTML=HW.map(x=>`<div class="card"><h3>${esc(typeof x.n==='string'?x.n:T(x.n))}</h3><p>${esc(T(x.d))}</p></div>`).join('');
+$('#sw').innerHTML=SW.map((x,i)=>`<button class="layer" aria-pressed="${i===swSel}" data-i="${i}"><b>${esc(x.n)}</b><span class="n">${esc(T(x.r))}</span></button>`).join('');
+$('#swd').innerHTML=`<span class="k">${esc(T(SW[swSel].r))}</span><h3>${esc(SW[swSel].n)}</h3><p>${esc(T(SW[swSel].d))}</p>`;
+$('#layers').innerHTML=LAY.map((x,i)=>`<button class="layer" aria-pressed="${i===laySel}" data-i="${i}"><span class="n">${i+1}</span><b>${esc(T(x.n))}</b></button>`).join('');
+$('#layd').innerHTML=`<h3>${esc(T(LAY[laySel].n))}</h3><p>${esc(T(LAY[laySel].d))}</p><div class="chips">${LAY[laySel].c.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`;
+$('#flow').innerHTML=FLOW.map((x,i)=>`<div class="card"><span class="k">${i+1}</span><h3>${esc(typeof x.n==='string'?x.n:T(x.n))}</h3><p>${esc(T(x.d))}</p></div>`).join('');
+renderCtl();renderStep();renderTD();renderRes();renderCost();
+$('#road').innerHTML=ROAD.map(r=>`<div class="card"><p style="color:var(--ink)">${esc(T(r))}</p></div>`).join('');
+renderQuiz();drawNet();showStatus();
+}
+$('#sw').onclick=e=>{const b=e.target.closest('.layer');if(!b)return;swSel=+b.dataset.i;renderAll()};
+$('#layers').onclick=e=>{const b=e.target.closest('.layer');if(!b)return;laySel=+b.dataset.i;renderAll()};
+
+function renderCtl(){
+$('#ctls').innerHTML=CTL.map(c=>`<label class="ctl"><input type="checkbox" data-id="${c.id}" ${cstate[c.id]?'checked':''}><span><b>${esc(c[L])}</b><span class="tag ${c.on?'d':'s'}">${c.on?(L==='ar'?'مطبّق':'In place'):(L==='ar'?'موصى به':'Recommended')}</span><small>${esc(T(c.s))}</small></span></label>`).join('');
+let tot=0;
+$('#thr').innerHTML=THR.map(t=>{const n=CTL.filter(c=>cstate[c.id]&&c.t.includes(t.id)).length;const v=Math.min(n,2)/2;tot+=v;const col=v>=1?'var(--blue)':v>0?'var(--gold)':'var(--red)';
+return`<div class="thr"><span>${esc(t[L])}</span><div class="meter"><i style="width:${Math.max(v*100,4)}%;background:${col}"></i></div><b style="text-align:end;color:${col}">${v>=1?(L==='ar'?'مغطّى':'Covered'):v>0?(L==='ar'?'جزئي':'Partial'):(L==='ar'?'مكشوف':'Open')}</b></div>`}).join('');
+$('#score').textContent=Math.round(tot/THR.length*100)+'%';
+}
+$('#ctls').onchange=e=>{const i=e.target.dataset.id;if(!i)return;cstate[i]=e.target.checked;renderCtl()};
+$('#cNow').onclick=()=>{asBuilt();renderCtl()};
+$('#cAll').onclick=()=>{CTL.forEach(c=>cstate[c.id]=true);renderCtl()};
+
+function shot(n){return`<figure style="margin:0"><img class="shot" src="img/fig${n}.jpg" alt="${esc(T(FIGS[n]))}" data-n="${n}" ><figcaption class="cap">${L==='ar'?'الشكل':'Figure'} ${n}: ${esc(T(FIGS[n]))}</figcaption></figure>`}
+function renderStep(){
+$('#isteps').innerHTML=ST.map((s,i)=>`<button class="tab" role="tab" aria-selected="${i===stSel}" data-i="${i}">${i+1}. ${esc(T(s.n))}</button>`).join('');
+const s=ST[stSel];$('#ititle').textContent=T(s.n);$('#itext').textContent=T(s.d);$('#icode').textContent=s.c;$('#inote').textContent=T(s.x);
+$('#ishot').innerHTML=s.f?shot(s.f):`<div class="card"><h3>${L==='ar'?'ضوابط مقترحة':'Proposed controls'}</h3><p>${L==='ar'?'لا توجد لقطة شاشة لهذه الخطوة في التقرير؛ هي إضافة موصى بها لإكمال ما ذُكر في قسم معمارية الأمان.':'The report has no screenshot for this step; it is a recommended addition that completes the security architecture section.'}</p></div>`;
+}
+$('#isteps').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;stSel=+b.dataset.i;renderStep()};
+$('#copy').onclick=async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(ST[stSel].c);b.innerHTML=L==='ar'?'تم النسخ':'Copied'}catch(e){b.innerHTML=L==='ar'?'حدّد النص يدويًا':'Select manually'}setTimeout(()=>{b.innerHTML='<span class="a">نسخ</span><span class="e">Copy</span>'},1600)};
+
+let TD=['localhost','192.166.1.21'];
+function renderTD(){
+$('#tdl').innerHTML=TD.map((d,i)=>`<div class="tdr"><span>${i} =&gt;</span><input type="text" value="${esc(d)}" data-i="${i}" aria-label="trusted domain ${i}"><button class="btn" data-x="${i}" aria-label="remove">×</button></div>`).join('');
+checkTD()}
+function checkTD(){
+const h=$('#host').value.trim().replace(/^https?:\/\//,'').split('/')[0];const ok=TD.map(x=>x.trim()).includes(h);const nc=$('#nc');
+nc.className='ncbox'+(ok?'':' bad');
+nc.innerHTML=ok?`<svg width="70" height="34" viewBox="0 0 70 34" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="6"><circle cx="35" cy="17" r="11"/><circle cx="10" cy="17" r="6"/><circle cx="60" cy="17" r="6"/></g></svg><b>${L==='ar'?'تسجيل الدخول':'Log in'}</b><span class="url">http://${esc(h)}/nextcloud</span>`:`<div class="w"><b>Access through untrusted domain</b><br>${L==='ar'?'تواصل مع المدير. إن كنت المدير فعدّل trusted_domains في config/config.php.':'Please contact your administrator. If you are the administrator, edit trusted_domains in config/config.php.'}</div><span class="url">http://${esc(h)}/nextcloud</span>`}
+$('#tdl').oninput=e=>{const i=e.target.dataset.i;if(i===undefined)return;TD[+i]=e.target.value;checkTD()};
+$('#tdl').onclick=e=>{const x=e.target.dataset.x;if(x===undefined)return;TD.splice(+x,1);renderTD()};
+$('#host').oninput=checkTD;
+$('#tdAdd').onclick=()=>{TD.push('');renderTD();const ins=$('#tdl').querySelectorAll('input');ins[ins.length-1].focus()};
+$('#tdBefore').onclick=()=>{TD=['localhost','192.166.1.21'];$('#host').value='192.168.1.21';renderTD()};
+$('#tdAfter').onclick=()=>{TD=['localhost','192.168.1.21','172.20.10.3'];renderTD()};
+
+function renderRes(){
+$('#rtabs').innerHTML=RES.map((r,i)=>`<button class="tab" role="tab" aria-selected="${i===rSel}" data-i="${i}">${esc(T(r.n))}</button>`).join('');
+const r=RES[rSel];$('#rtext').textContent=T(r.d);
+$('#rlist').innerHTML=r.r.map(([s,t])=>`<div class="res"><span class="pill ${s===1?'ok':s===2?'warn':'bad'}">${s===1?(L==='ar'?'نجح':'Pass'):s===2?(L==='ar'?'متوقع':'Expected'):(L==='ar'?'لم يُنفّذ':'Not done')}</span><span>${esc(T(t))}</span></div>`).join('');
+$('#rgal').innerHTML=r.f.map(shot).join('');
+}
+$('#rtabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;rSel=+b.dataset.i;renderRes()};
+document.addEventListener('click',e=>{const im=e.target.closest('img.shot');if(!im)return;$('#dimg').src=im.src;$('#dimg').alt=im.alt;$('#dcap').textContent=im.alt;$('#dlg').showModal()});
+$('#dlg').onclick=()=>$('#dlg').close();
+
+const cf=$('#costfig');
+function renderCost(){
+const hw=+$('#hwc').value||0,sub=+$('#subc').value||0,w=+$('#watt').value||0,k=+$('#kwh').value||0;
+const pm=w*24*30/1000*k;const net_=sub-pm;const be=net_>0?Math.ceil(hw/net_):null;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+$('#be').textContent=be===null?(L==='ar'?'لا يوجد':'Never'):(L==='ar'?`${fmt(be)} شهرًا`:`${fmt(be)} months`);
+$('#be2').textContent=L==='ar'?`كهرباء الـPi نحو ${pm.toFixed(2)} ريال شهريًا. بعد 5 سنوات: السحابة المنزلية ${fmt(hw+pm*60)} ريال مقابل ${fmt(sub*60)} ريال للاشتراك.`:`The Pi's power costs about SAR ${pm.toFixed(2)} a month. After 5 years: home cloud SAR ${fmt(hw+pm*60)} vs SAR ${fmt(sub*60)} for the subscription.`;
+const W=cf.clientWidth,H=cf.clientHeight;if(!W)return;
+const M={l:52,r:16,t:16,b:30},mx=60,top=Math.max(hw+pm*mx,sub*mx,1);
+const X=m=>{const x=M.l+(W-M.l-M.r)*m/mx;return x},Y=v=>H-M.b-(H-M.t-M.b)*v/top;
+let s=`<svg viewBox="0 0 ${W} ${H}">`;
+for(let i=0;i<=4;i++){const v=top*i/4;s+=`<line x1="${X(0)}" x2="${X(mx)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${X(0)-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+for(let y=0;y<=5;y++){if(W<520&&y%2)continue;s+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="middle">${L==='ar'?`${y} س`:`${y}y`}</text>`}
+const line=f=>Array.from({length:mx+1},(_,m)=>`${X(m)},${Y(f(m))}`).join(' ');
+s+=`<polyline points="${line(m=>sub*m)}" fill="none" stroke="var(--red)" stroke-width="3"/><polyline points="${line(m=>hw+pm*m)}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+if(be!==null&&be<=mx)s+=`<circle cx="${X(be)}" cy="${Y(sub*be)}" r="6" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`;
+const lx=X(mx)-4,an='end';
+s+=`<text x="${lx}" y="${Y(sub*mx)-8}" text-anchor="${an}" style="fill:var(--red)">${L==='ar'?'الاشتراك':'Subscription'}</text><text x="${lx}" y="${Y(hw+pm*mx)+(hw+pm*mx>sub*mx?-8:18)}" text-anchor="${an}" style="fill:var(--blue)">${L==='ar'?'السحابة المنزلية':'Home cloud'}</text></svg>`;
+cf.innerHTML=s}
+['#hwc','#subc','#watt','#kwh'].forEach(i=>$(i).addEventListener('input',renderCost));
+const roCost=new ResizeObserver(renderCost);roCost.observe(cf);
+
+function renderQuiz(){
+let sc=0,dn=0;
+$('#qz').innerHTML=QZ.map((q,i)=>{const a=qa[i];if(a!==undefined){dn++;if(a===q.a)sc++}
+return`<div class="q"><b>${esc(T(q.q))}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a===undefined?'':j===q.a?'y':j===a?'n':''}" ${a!==undefined?'disabled':''}>${esc(T(o))}</button>`).join('')}</div><div class="ex">${a!==undefined?esc(T(q.x)):''}</div></div>`}).join('');
+$('#qs').textContent=L==='ar'?`النتيجة: ${sc} من ${QZ.length}`+(dn?'':'، اختر إجابة'):`Score: ${sc} of ${QZ.length}`+(dn?'':'. Pick an answer.')}
+$('#qz').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b)return;qa[b.dataset.q]=+b.dataset.o;renderQuiz()};
+
+function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';$('#lang').textContent=l==='ar'?'English':'العربية';try{localStorage.setItem('hc-lang',l)}catch(e){}renderAll()}
+$('#lang').onclick=()=>setLang(L==='ar'?'en':'ar');
+
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+setLang(L);
+}
+</script>
+</body>
+</html>
