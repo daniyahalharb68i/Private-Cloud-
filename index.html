@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secure home cloud</title>
-<meta name="claude:search" content="A bilingual Arabic and English interactive website for a secure network design project: a private personal cloud built with a Raspberry Pi 4 and Nextcloud on a home network. Visitors send packets through a live network map, switch firewall, VPN and HTTPS on and off, plan hardening controls, replay a trusted-domains fix, copy install commands, compare costs and take a quiz. Circuit-board green with gold traces, Nextcloud blue and raspberry red.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d3b2c'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='none' stroke='%23d9b44a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z' fill='%230082c9'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a secure network design project: a private personal cloud built with a Raspberry Pi 4 and Nextcloud on a home network. Visitors send packets through a live network map, switch firewall, VPN and HTTPS on and off, plan hardening controls, replay a trusted-domains fix, copy install commands, compare costs and take a quiz. Navy, steel blue, sky blue and blush pink on white.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318314f'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='none' stroke='%2377afc5' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z' fill='%2328587b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 /* VOICE everyday-technical: a student network project made into a hands-on lab site
    IDEA the home network itself, drawn like a circuit board: traces, pads and a packet you send
    PICTURE live star topology (internet, router, devices, firewall, Raspberry Pi) with switches and a travelling packet
-   COLOUR PCB green #0d3b2c ground, gold traces #d9b44a, Nextcloud blue #0082c9 for allowed, raspberry #c51a4a for blocked
+   COLOUR navy #18314f ground, sky #77afc5 traces, steel blue #28587b for allowed, blush #f3c1c1 for blocked, white page
    TYPE IBM Plex Sans Arabic 700/400 for both scripts, IBM Plex Mono for commands
    LAYOUT green hero band: title + figures across the top, network map + switch panel beneath; lab sections below; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07160f);--ink:light-dark(#0f2a20,#e8f1ec);--mut:light-dark(#4a6358,#9db5aa);--pcb:#0d3b2c;--pcb2:#124a38;--gold:#d9b44a;--blue:light-dark(#0072b0,#3fa9e6);--red:light-dark(#c51a4a,#f0587f);--soft:light-dark(#eef5f1,#0d2219);--line:light-dark(#d5e3db,#1f3a2e);--card:light-dark(#fff,#0b1f16);--code:#0a1f17}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1d30);--ink:light-dark(#18314f,#eef4f8);--mut:light-dark(#4b6178,#a9bfd0);--pcb:#18314f;--pcb2:#1f3d61;--gold:#77afc5;--blue:light-dark(#28587b,#77afc5);--red:light-dark(#a84b5b,#f3c1c1);--soft:light-dark(#edf5f8,#142a44);--line:light-dark(#d3e3ec,#2a4868);--card:light-dark(#fff,#132841);--code:#0f2136}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -40,24 +40,24 @@ nav.scroll a:hover,nav.scroll a.on{background:var(--soft);color:var(--blue)}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .btn:hover{border-color:var(--blue)}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red{background:#f3c1c1;border-color:#f3c1c1;color:#18314f}
 .lang{flex:none;background:var(--ink);color:var(--bg);border:0;border-radius:999px}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{background:var(--pcb);color:#eef6f1;background-image:radial-gradient(circle at 12% 0%,#1a5a44 0,transparent 45%)}
-.hero p{color:#cfe3d8}
+.hero{background:var(--pcb);color:#ffffff;background-image:radial-gradient(circle at 12% 0%,#28587b 0,transparent 45%)}
+.hero p{color:#d6e4ee}
 .htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:22px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fg{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:10px 14px}
 .fg b{display:block;font-size:clamp(22px,3vw,32px);white-space:nowrap;color:var(--gold)}
-.fg span{font-size:14px;color:#cfe3d8}
-.lab{background:#082a1f;border:1px solid #1f5a45;border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
+.fg span{font-size:14px;color:#d6e4ee}
+.lab{background:#10243b;border:1px solid #28587b;border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
 .fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg{direction:ltr}
-.lab svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:#e8f1ec;paint-order:stroke;stroke:#082a1f;stroke-width:4px}
+.lab svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:#eef4f8;paint-order:stroke;stroke:#10243b;stroke-width:4px}
 .panel{display:flex;flex-direction:column;gap:8px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:#ffffff0d;cursor:pointer;font-size:15px}
-.sw small{display:block;color:#9fc0b1;font-size:13px;line-height:1.3}
-.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#3b5a4e;position:relative;flex:none;cursor:pointer;margin:0}
+.sw small{display:block;color:#a9c6d6;font-size:13px;line-height:1.3}
+.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#3e5a78;position:relative;flex:none;cursor:pointer;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
 .sw input:checked{background:var(--gold)}
 .sw input:checked::after{inset-inline-start:21px}
@@ -65,7 +65,7 @@ svg{direction:ltr}
 .acts .btn{font-size:14px;padding:0 10px}
 .log{grid-column:1/-1;background:#00000040;border-radius:12px;padding:10px 14px;font-size:15px;min-height:52px;display:flex;gap:10px;align-items:center}
 .pill{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff1a}
-.pill.ok{background:#0082c9;color:#fff}.pill.bad{background:#c51a4a;color:#fff}.pill.warn{background:var(--gold);color:#1b1300}
+.pill.ok{background:#28587b;color:#fff}.pill.bad{background:#f3c1c1;color:#18314f}.pill.warn{background:var(--gold);color:#18314f}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -91,17 +91,17 @@ html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
 .ctl input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
 .ctl small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-inline-start:6px;white-space:nowrap}
-.tag.d{background:#0082c922;color:var(--blue)}.tag.s{background:#d9b44a33;color:light-dark(#7a5a00,#e8c86a)}
+.tag.d{background:#0082c922;color:var(--blue)}.tag.s{background:#d9b44a33;color:light-dark(#28587b,#9fcadb)}
 .thr{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;transition:width .3s}
 .score{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;color:var(--blue)}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
 .steps button{flex:none}
-.term{background:var(--code);color:#cdebd9;border-radius:14px;overflow:hidden;border:1px solid #1d4234}
-.term .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0f2c21;font-size:13px;color:#9fc0b1}
+.term{background:var(--code);color:#dbeaf2;border-radius:14px;overflow:hidden;border:1px solid #24476b}
+.term .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#16304d;font-size:13px;color:#a9c6d6}
 .term pre{margin:0;padding:14px 16px;font-size:14px;line-height:1.6;overflow-x:auto;direction:ltr;text-align:left;white-space:pre}
-.term .cp{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #2c5a49;background:transparent;color:#cdebd9;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
+.term .cp{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #2f5a80;background:transparent;color:#dbeaf2;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
 .shot{width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .cap{font-size:14px;color:var(--mut);margin-top:6px}
 .note{border-inline-start:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:15px;margin:12px 0}
@@ -109,9 +109,9 @@ html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
 .tdr{display:flex;gap:6px;align-items:center;direction:ltr}
 .tdr span{font:14px "IBM Plex Mono",monospace;color:var(--mut);width:3.6em;white-space:nowrap;flex:none}
 input[type=text],input[type=number]{font:16px "IBM Plex Mono",monospace;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-.ncbox{border-radius:16px;padding:22px;text-align:center;background:#0082c9;color:#fff;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.ncbox.bad{background:#2b4a5c}
-.ncbox .w{background:#fff;color:#14232d;border-radius:12px;padding:14px 18px;max-width:340px;font-size:15px}
+.ncbox{border-radius:16px;padding:22px;text-align:center;background:#28587b;color:#fff;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ncbox.bad{background:#18314f}
+.ncbox .w{background:#fff;color:#18314f;border-radius:12px;padding:14px 18px;max-width:340px;font-size:15px}
 .ncbox .url{font:13px "IBM Plex Mono",monospace;opacity:.9;direction:ltr}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gal figure{flex:0 0 min(320px,80%);scroll-snap-align:start;margin:0}
@@ -127,7 +127,7 @@ input[type=text],input[type=number]{font:16px "IBM Plex Mono",monospace;min-heig
 .q .opts{display:grid;gap:6px;margin-top:8px}
 .q .opts button{text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .q .opts button.y{border-color:var(--blue);background:#0082c91a}
-.q .opts button.n{border-color:var(--red);background:#c51a4a14}
+.q .opts button.n{border-color:var(--red);background:#f3c1c155}
 .q .ex{font-size:14px;color:var(--mut);margin-top:8px;min-height:1em}
 .refs li{margin-bottom:8px;font-size:15px}
 dialog{border:0;border-radius:14px;padding:8px;max-width:min(1000px,94vw);background:var(--card)}
@@ -147,7 +147,7 @@ pre,.scroll{overflow-x:auto}
 </head>
 <body>
 <header class="top"><div class="bar">
-<a class="brand" href="#top" aria-label="PiCloud"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d3b2c"/><path d="M12 34 32 16l20 18v16H12z" fill="none" stroke="#d9b44a" stroke-width="4" stroke-linejoin="round"/><path d="M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z" fill="#0082c9"/></svg><span>PiCloud</span></a>
+<a class="brand" href="#top" aria-label="PiCloud"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#18314f"/><path d="M12 34 32 16l20 18v16H12z" fill="none" stroke="#77afc5" stroke-width="4" stroke-linejoin="round"/><path d="M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z" fill="#28587b"/></svg><span>PiCloud</span></a>
 <nav class="scroll" id="nav">
 <a href="#why"><span class="a">المشكلة</span><span class="e">Problem</span></a>
 <a href="#build"><span class="a">المتطلبات</span><span class="e">Requirements</span></a>
@@ -350,7 +350,7 @@ const SW=[
 {n:'PHP + extensions',r:{ar:'منطق التطبيق',en:'App runtime'},d:{ar:'يشغّل منطق Nextcloud: mysql وxml وmbstring وzip وcurl وgd وintl وbcmath وgmp.',en:'Runs Nextcloud logic: mysql, xml, mbstring, zip, curl, gd, intl, bcmath, gmp.'}},
 {n:'MariaDB 10.11',r:{ar:'قاعدة البيانات',en:'Database'},d:{ar:'تحفظ حسابات المستخدمين وبيانات الملفات الوصفية والإعدادات.',en:'Stores user accounts, file metadata and settings.'}},
 {n:'TLS · ufw · Fail2ban',r:{ar:'الحماية',en:'Security'},d:{ar:'تشفير الاتصال، جدار الحماية، وحظر محاولات التخمين.',en:'Encryption in transit, firewall and brute-force banning.'}},
-{n:'rsync · cron',r:{ar:'النسخ والمراقبة',en:'Backup and upkeep'},d:{ar:'نسخ احتياطي مجدول ومهام Nextcloud الخلفية.',en:'Scheduled backups and Nextcloud background jobs.'}}];
+{n:'rsync · cron',r:{ar:'النسخ الاحتياطي والمهام المجدولة',en:'Backups and scheduled jobs'},d:{ar:'نسخ احتياطي مجدول ومهام Nextcloud الخلفية.',en:'Scheduled backups and Nextcloud background jobs.'}}];
 let swSel=1;
 const LAY=[
 {n:{ar:'طبقة العتاد',en:'Hardware layer'},d:{ar:'Raspberry Pi 4 بمروحة تبريد، وبطاقة microSD لنظام التشغيل، وقرص USB أو SSD اختياري للملفات، واتصال Ethernet ثابت.',en:'Raspberry Pi 4 with a cooling fan, a microSD card for the OS, an optional USB HDD or SSD for files and a stable Ethernet link.'},c:['Raspberry Pi 4','microSD','USB SSD','Ethernet','Fan']},
@@ -402,7 +402,7 @@ sudo mysql -e "CREATE DATABASE nextcloud CHARACTER SET utf8mb4 COLLATE utf8mb4_g
 CREATE USER 'nextclouduser'@'localhost' IDENTIFIED BY 'StrongPasswordHere';
 GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextclouduser'@'localhost';
 FLUSH PRIVILEGES;"`,x:{ar:'خطوة إنشاء قاعدة البيانات والمستخدم كانت ناقصة في التقرير، مع أن ملف الإعدادات يُظهر المستخدم nextclouduser.',en:'Creating the database and user was missing from the report, although the config file shows the nextclouduser account.'},f:2},
-{n:{ar:'تنزيل Nextcloud وفك ضغطه',en:'Download and extract'},d:{ar:'تم تنزيل الحزمة الرسمية وفك ضغطها داخل مجلد Apache ومنح ملكيتها لمستخدم الويب.',en:'The official package was downloaded, extracted into the Apache folder and owned by the web user.'},c:`cd /tmp
+{n:{ar:'تنزيل Nextcloud وفك ضغطه',en:'Download and extract Nextcloud'},d:{ar:'تم تنزيل الحزمة الرسمية وفك ضغطها داخل مجلد Apache ومنح ملكيتها لمستخدم الويب.',en:'The official package was downloaded, extracted into the Apache folder and owned by the web user.'},c:`cd /tmp
 wget https://download.nextcloud.com/server/releases/latest.tar.bz2
 sudo tar -xjf latest.tar.bz2 -C /var/www/html/
 sudo chown -R www-data:www-data /var/www/html/nextcloud
@@ -428,7 +428,7 @@ let stSel=0;
 
 const FIGS={2:{ar:'تثبيت وتأمين MariaDB',en:'Installing and securing MariaDB'},3:{ar:'فك ضغط ملفات Nextcloud',en:'Extracting Nextcloud files'},4:{ar:'معالج التثبيت: حساب المدير وقاعدة البيانات',en:'Installer: admin account and database'},5:{ar:'شاشة التطبيقات الموصى بها',en:'Recommended apps screen'},6:{ar:'لوحة Nextcloud بعد نجاح التثبيت',en:'Nextcloud dashboard after install'},7:{ar:'الدخول إلى لوحة التحكم',en:'Reaching the dashboard'},8:{ar:'إنشاء مجلد جديد',en:'Creating a new folder'},9:{ar:'رفع الملفات',en:'Uploading files'},10:{ar:'الملفات بعد رفعها',en:'Files after upload'},11:{ar:'فحص حالة Apache',en:'Checking Apache status'},12:{ar:'إعادة تشغيل Apache بعد التحذير',en:'Restarting Apache after the warning'},13:{ar:'التحقق من عمل MariaDB',en:'Checking MariaDB is running'},14:{ar:'الوصول من جهازين في الوقت نفسه',en:'Two devices at the same time'},15:{ar:'فتح config.php بمحرر nano',en:'Opening config.php in nano'},16:{ar:'بعد التعديل: العنوان الصحيح 192.168.1.21 (الأسرار مخفية)',en:'After the fix: correct 192.168.1.21 (secrets hidden)'},17:{ar:'تحذير «الوصول عبر نطاق غير موثوق»',en:'"Access through untrusted domain" warning'},18:{ar:'قبل التعديل: العنوان الخاطئ 192.166.1.21 (الأسرار مخفية)',en:'Before the fix: wrong 192.166.1.21 (secrets hidden)'}};
 const RES=[
-{n:{ar:'الوظائف',en:'Functional'},d:{ar:'تم التحقق من قدرة المستخدمين على رفع الملفات وتنزيلها ومشاركتها داخل الشبكة المحلية، من حاسب محمول وهاتف ولوح.',en:'Users could upload, download and share files inside the LAN from a laptop, phone and tablet.'},r:[[1,{ar:'فتح صفحة الدخول والوصول للوحة التحكم',en:'Open the login page and reach the dashboard'}],[1,{ar:'إنشاء مجلدات جديدة',en:'Create new folders'}],[1,{ar:'رفع صور ومستندات بأنواع مختلفة',en:'Upload photos and documents of several types'}],[1,{ar:'تنزيل الملفات دون أخطاء',en:'Download files without errors'}],[1,{ar:'التنقل بين الصفحات بسلاسة',en:'Move between pages smoothly'}]],f:[7,8,9,10]},
+{n:{ar:'الوظائف',en:'Functional'},d:{ar:'تم التحقق من قدرة المستخدمين على رفع الملفات وتنزيلها ومشاركتها داخل الشبكة المحلية، من حاسب محمول وهاتف وجهاز لوحي.',en:'Users could upload, download and share files inside the LAN from a laptop, phone and tablet.'},r:[[1,{ar:'فتح صفحة الدخول والوصول للوحة التحكم',en:'Open the login page and reach the dashboard'}],[1,{ar:'إنشاء مجلدات جديدة',en:'Create new folders'}],[1,{ar:'رفع صور ومستندات بأنواع مختلفة',en:'Upload photos and documents of several types'}],[1,{ar:'تنزيل الملفات دون أخطاء',en:'Download files without errors'}],[1,{ar:'التنقل بين الصفحات بسلاسة',en:'Move between pages smoothly'}]],f:[7,8,9,10]},
 {n:{ar:'الأداء',en:'Performance'},d:{ar:'كانت الاستجابة سريعة مع الصور والمستندات العادية. استغرق رفع الملفات الكبيرة وقتًا أطول بسبب محدودية عتاد Raspberry Pi، دون تجمّد أو توقف.',en:'Response was quick with ordinary photos and documents. Large uploads took longer because of the Raspberry Pi hardware, with no freezing or stopping.'},r:[[1,{ar:'تصفّح سريع للملفات العادية',en:'Fast browsing of ordinary files'}],[2,{ar:'تأخير مع الملفات الكبيرة (متوقع)',en:'Slower with large files (expected)'}],[1,{ar:'جلستان متزامنتان دون أثر واضح',en:'Two sessions at once with no clear impact'}]],f:[14,11,12,13]},
 {n:{ar:'الأمان',en:'Security'},d:{ar:'طُلب اسم المستخدم وكلمة المرور قبل الوصول، واقتصر الدخول على الحسابات المسجّلة في قاعدة البيانات، ورُفضت كلمات المرور الخاطئة، ومُنع كل مستخدم من ملفات غيره، ورُفضت العناوين غير الموثوقة. أما HTTPS فلم يُفعّل أثناء الاختبار، إذ يظهر في الشكل 17 الاتصال عبر HTTP «غير آمن».',en:'A username and password were required, only accounts stored in the database could log in, wrong passwords were rejected, each user was kept out of others\' files and untrusted hosts were refused. HTTPS was not enabled during testing: Figure 17 shows a "Not Secure" HTTP connection.'},r:[[1,{ar:'الوصول مقتصر على الحسابات المسجّلة في قاعدة البيانات',en:'Access limited to accounts stored in the database'}],[1,{ar:'رفض كلمات المرور الخاطئة',en:'Wrong passwords rejected'}],[1,{ar:'عزل ملفات المستخدمين',en:'User files isolated'}],[1,{ar:'الوصول من الشبكة المحلية فقط',en:'Reachable from the LAN only'}],[1,{ar:'حماية trusted_domains',en:'trusted_domains protection'}],[0,{ar:'تشفير HTTPS (لم يُفعّل بعد)',en:'HTTPS encryption (not yet enabled)'}]],f:[17,18,15,16]},
 {n:{ar:'سهولة الاستخدام',en:'Usability'},d:{ar:'جرّب مستخدمون غير تقنيين الواجهة، وأفادوا بأنها سهلة التعلّم والاستخدام وتمنحهم تحكمًا ببياناتهم دون خدمات خارجية.',en:'Non-technical testers tried the interface and found it easy to learn and use, giving them control of their data without outside services.'},r:[[1,{ar:'واجهة واضحة لغير التقنيين',en:'Clear interface for non-technical users'}],[1,{ar:'تحكم كامل بالبيانات',en:'Full control of data'}]],f:[6,5]}];
@@ -456,17 +456,17 @@ const NODES=[
 {id:'router',ar:'راوتر المنزل',en:'Home router',w:[.4,.5],n:[.5,.38]},
 {id:'laptop',ar:'حاسب محمول',en:'Laptop',w:[.26,.13],n:[.15,.24]},
 {id:'phone',ar:'هاتف',en:'Phone',w:[.54,.13],n:[.85,.24]},
-{id:'tablet',ar:'لوح',en:'Tablet',w:[.4,.88],n:[.15,.56]},
+{id:'tablet',ar:'جهاز لوحي',en:'Tablet',w:[.4,.88],n:[.15,.56]},
 {id:'fwl',ar:'جدار الحماية',en:'Firewall',w:[.64,.5],n:[.5,.64]},
 {id:'pi',ar:'Raspberry Pi · Nextcloud',en:'Raspberry Pi · Nextcloud',w:[.86,.5],n:[.5,.88]}];
 const ico={
-inet:'<g fill="#2b4a5c"><circle cx="-10" cy="4" r="12"/><circle cx="6" cy="-4" r="15"/><circle cx="18" cy="6" r="10"/><rect x="-22" y="4" width="50" height="12" rx="6"/></g>',
-router:'<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#1d5c47" stroke="#d9b44a"/><path d="M-14-8v-14M14-8v-14" stroke="#d9b44a" stroke-width="3"/><circle cx="-12" cy="2" r="2.5" fill="#7ee0a6"/><circle cx="-4" cy="2" r="2.5" fill="#7ee0a6"/>',
-laptop:'<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#123d30" stroke="#9fc0b1"/><path d="M-24 10h48l-4 6h-40z" fill="#9fc0b1"/>',
-phone:'<rect x="-10" y="-18" width="20" height="36" rx="4" fill="#123d30" stroke="#9fc0b1"/><circle cy="12" r="2" fill="#9fc0b1"/>',
-tablet:'<rect x="-16" y="-20" width="32" height="40" rx="4" fill="#123d30" stroke="#9fc0b1"/><circle cy="15" r="2" fill="#9fc0b1"/>',
+inet:'<g fill="#18314f"><circle cx="-10" cy="4" r="12"/><circle cx="6" cy="-4" r="15"/><circle cx="18" cy="6" r="10"/><rect x="-22" y="4" width="50" height="12" rx="6"/></g>',
+router:'<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#28587b" stroke="#77afc5"/><path d="M-14-8v-14M14-8v-14" stroke="#77afc5" stroke-width="3"/><circle cx="-12" cy="2" r="2.5" fill="#77afc5"/><circle cx="-4" cy="2" r="2.5" fill="#77afc5"/>',
+laptop:'<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#1f3d61" stroke="#a9c6d6"/><path d="M-24 10h48l-4 6h-40z" fill="#a9c6d6"/>',
+phone:'<rect x="-10" y="-18" width="20" height="36" rx="4" fill="#1f3d61" stroke="#a9c6d6"/><circle cy="12" r="2" fill="#a9c6d6"/>',
+tablet:'<rect x="-16" y="-20" width="32" height="40" rx="4" fill="#1f3d61" stroke="#a9c6d6"/><circle cy="15" r="2" fill="#a9c6d6"/>',
 fwl:'<path d="M0-22 18-14v10c0 12-8 20-18 25C-10 16-18 8-18-4v-10z"/>',
-pi:'<rect x="-30" y="-20" width="60" height="40" rx="5" fill="#1b7a4f" stroke="#d9b44a"/><rect x="-18" y="-10" width="16" height="16" fill="#0b2b20"/><rect x="6" y="-12" width="18" height="10" fill="#c9ced1"/><rect x="6" y="2" width="18" height="10" fill="#c9ced1"/><g fill="#d9b44a">'+Array.from({length:10},(_,i)=>`<rect x="${-26+i*5}" y="-18" width="2.5" height="3"/>`).join('')+'</g>'};
+pi:'<rect x="-30" y="-20" width="60" height="40" rx="5" fill="#28587b" stroke="#77afc5"/><rect x="-18" y="-10" width="16" height="16" fill="#10243b"/><rect x="6" y="-12" width="18" height="10" fill="#c9ced1"/><rect x="6" y="2" width="18" height="10" fill="#c9ced1"/><g fill="#77afc5">'+Array.from({length:10},(_,i)=>`<rect x="${-26+i*5}" y="-18" width="2.5" height="3"/>`).join('')+'</g>'};
 function pos(W,H){const narrow=W<560;const o={};NODES.forEach(n=>{const p=narrow?n.n:n.w;o[n.id]=[p[0]*W,p[1]*H]});return o}
 function drawNet(){
 const W=net.clientWidth,H=net.clientHeight;if(!W)return;P=pos(W,H);
@@ -474,19 +474,19 @@ const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
 const ln=(a,b,st)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" ${st}/>`;
 let s=`<svg viewBox="0 0 ${W} ${H}">`;
 s+=`<g stroke-linecap="round">`;
-s+=ln('laptop','router','stroke="#d9b44a" stroke-width="3"')+ln('phone','router','stroke="#d9b44a" stroke-width="3" stroke-dasharray="2 7"')+ln('tablet','router','stroke="#d9b44a" stroke-width="3" stroke-dasharray="2 7"');
-s+=ln('router','fwl','stroke="#d9b44a" stroke-width="4"')+ln('fwl','pi',`stroke="${tls?'#3fa9e6':'#d9b44a'}" stroke-width="4"`);
-s+=ln('inet','router',pf?'stroke="#f0587f" stroke-width="4"':'stroke="#5b7a6d" stroke-width="2" stroke-dasharray="6 6"');
-if(vpn){const a=P.inet,b=P.router,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*14,oy=dx/l*14;s+=`<line x1="${a[0]+ox}" y1="${a[1]+oy}" x2="${b[0]+ox}" y2="${b[1]+oy}" stroke="#3fa9e6" stroke-width="7" stroke-opacity=".55"/>`;}
+s+=ln('laptop','router','stroke="#77afc5" stroke-width="3"')+ln('phone','router','stroke="#77afc5" stroke-width="3" stroke-dasharray="2 7"')+ln('tablet','router','stroke="#77afc5" stroke-width="3" stroke-dasharray="2 7"');
+s+=ln('router','fwl','stroke="#77afc5" stroke-width="4"')+ln('fwl','pi',`stroke="${tls?'#77afc5':'#77afc5'}" stroke-width="4"`);
+s+=ln('inet','router',pf?'stroke="#f3c1c1" stroke-width="4"':'stroke="#5d7a96" stroke-width="2" stroke-dasharray="6 6"');
+if(vpn){const a=P.inet,b=P.router,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*14,oy=dx/l*14;s+=`<line x1="${a[0]+ox}" y1="${a[1]+oy}" x2="${b[0]+ox}" y2="${b[1]+oy}" stroke="#77afc5" stroke-width="7" stroke-opacity=".55"/>`;}
 s+=`</g>`;
-NODES.forEach(n=>{const[x,y]=P[n.id];let g=ico[n.id];if(n.id==='fwl')g=`<g fill="${fw?'#d9b44a':'#3b5a4e'}" stroke="${fw?'#fff3c4':'#5b7a6d'}" stroke-width="1.5">${g}</g>`;
+NODES.forEach(n=>{const[x,y]=P[n.id];let g=ico[n.id];if(n.id==='fwl')g=`<g fill="${fw?'#77afc5':'#3e5a78'}" stroke="${fw?'#d9ecf3':'#5d7a96'}" stroke-width="1.5">${g}</g>`;
 const ly=n.id==='inet'||n.id==='laptop'||n.id==='phone'?-34:(n.id==='pi'?40:34);
 s+=`<g transform="translate(${x} ${y})">${g}</g><text x="${x}" y="${y+ly}" text-anchor="middle">${esc(n[L])}</text>`});
 const mid=(a,b,t)=>[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2];
-let m=mid('inet','router');s+=`<text x="${m[0]}" y="${m[1]+(W<560?0:-12)}" text-anchor="middle" style="font-size:12px;fill:${pf?'#f0587f':'#9fc0b1'}">${esc(pf?(L==='ar'?'منفذ مفتوح':'port open'):(L==='ar'?'NAT يحجب':'NAT blocks'))}</text>`;
-if(vpn){s+=`<text x="${m[0]}" y="${m[1]+(W<560?18:26)}" text-anchor="middle" style="font-size:12px;fill:#3fa9e6">WireGuard</text>`}
-m=mid('fwl','pi');s+=`<text x="${m[0]}" y="${m[1]-14}" text-anchor="middle" style="font-size:12px;fill:${tls?'#3fa9e6':'#d9b44a'}">${tls?'HTTPS':'HTTP'}</text>`;
-s+=`<circle id="pkt" r="8" fill="#fff" stroke="#3fa9e6" stroke-width="4" style="display:none"/></svg>`;
+let m=mid('inet','router');s+=`<text x="${m[0]}" y="${m[1]+(W<560?0:-12)}" text-anchor="middle" style="font-size:12px;fill:${pf?'#f3c1c1':'#a9c6d6'}">${esc(pf?(L==='ar'?'منفذ مفتوح':'port open'):(L==='ar'?'NAT يحجب':'NAT blocks'))}</text>`;
+if(vpn){s+=`<text x="${m[0]}" y="${m[1]+(W<560?18:26)}" text-anchor="middle" style="font-size:12px;fill:#77afc5">WireGuard</text>`}
+m=mid('fwl','pi');s+=`<text x="${m[0]}" y="${m[1]-14}" text-anchor="middle" style="font-size:12px;fill:${tls?'#77afc5':'#77afc5'}">${tls?'HTTPS':'HTTP'}</text>`;
+s+=`<circle id="pkt" r="8" fill="#fff" stroke="#77afc5" stroke-width="4" style="display:none"/></svg>`;
 net.innerHTML=s;pkt=net.querySelector('#pkt');
 }
 const roNet=new ResizeObserver(drawNet);roNet.observe(net);
@@ -509,10 +509,10 @@ const k=Math.min(1,(ts-t0)/seg);const a=P[path[i]],b=P[path[i+1]];
 pkt.setAttribute('cx',a[0]+(b[0]-a[0])*k);pkt.setAttribute('cy',a[1]+(b[1]-a[1])*k);
 if(k>=1){i++;t0=null;if(i>=path.length-1){end();return}}
 anim=requestAnimationFrame(frame)};anim=requestAnimationFrame(frame)}
-$('#goLan').onclick=()=>{drawNet();pkt.setAttribute('stroke','#3fa9e6');
+$('#goLan').onclick=()=>{drawNet();pkt.setAttribute('stroke','#77afc5');
 const s=L==='ar'?['الهاتف يرسل الطلب إلى الراوتر','الراوتر يوجّهه داخليًا إلى الـPi','Apache ← PHP ← MariaDB ← مجلد البيانات','تعود الاستجابة إلى الهاتف']:['The phone sends the request to the router','The router forwards it inside the LAN','Apache → PHP → MariaDB → data folder','The response returns to the phone'];
 run(['phone','router','fwl','pi','router','phone'],[s[0],s[1],s[1],s[2],s[3]],()=>{const tls=sw.tls.checked;log(tls?'ok':'warn',L==='ar'?(tls?'تم تقديم الملف عبر HTTPS داخل المنزل.':'تم تقديم الملف، لكن عبر HTTP غير المشفّر.'):(tls?'File served over HTTPS inside the home.':'File served, but over unencrypted HTTP.'))})};
-$('#goNet').onclick=()=>{drawNet();pkt.setAttribute('stroke','#f0587f');
+$('#goNet').onclick=()=>{drawNet();pkt.setAttribute('stroke','#f3c1c1');
 const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
 const s0=L==='ar'?'مهاجم يرسل طلبًا إلى عنوان المنزل العام':'An attacker sends a request to the home\'s public address';
 if(!pf){run(['inet','router'],[s0],()=>log('ok',L==='ar'?(vpn?'توقّف عند الراوتر: لا منافذ مفتوحة، ونفق VPN يقبل فقط من يملك المفتاح.':'توقّف عند الراوتر: لا توجد منافذ مفتوحة، فالـNAT يسقط الطلب.'):(vpn?'Stopped at the router: no open ports, and the VPN only admits key holders.':'Stopped at the router: no open ports, so NAT drops it.')));return}
@@ -591,11 +591,11 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 $('#be').textContent=be===null?(L==='ar'?'لا يوجد':'Never'):(L==='ar'?`${fmt(be)} شهرًا`:`${fmt(be)} months`);
 $('#be2').textContent=L==='ar'?`كهرباء الـPi نحو ${pm.toFixed(2)} ريال شهريًا. بعد 5 سنوات: السحابة المنزلية ${fmt(hw+pm*60)} ريال مقابل ${fmt(sub*60)} ريال للاشتراك.`:`The Pi's power costs about SAR ${pm.toFixed(2)} a month. After 5 years: home cloud SAR ${fmt(hw+pm*60)} vs SAR ${fmt(sub*60)} for the subscription.`;
 const W=cf.clientWidth,H=cf.clientHeight;if(!W)return;
-const M={l:52,r:16,t:16,b:30},mx=60,top=Math.max(hw+pm*mx,sub*mx,1);
+const M={l:52,r:34,t:16,b:30},mx=60,top=Math.max(hw+pm*mx,sub*mx,1);
 const X=m=>{const x=M.l+(W-M.l-M.r)*m/mx;return x},Y=v=>H-M.b-(H-M.t-M.b)*v/top;
 let s=`<svg viewBox="0 0 ${W} ${H}">`;
 for(let i=0;i<=4;i++){const v=top*i/4;s+=`<line x1="${X(0)}" x2="${X(mx)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${X(0)-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
-for(let y=0;y<=5;y++){if(W<520&&y%2)continue;s+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="middle">${L==='ar'?`${y} س`:`${y}y`}</text>`}
+for(let y=0;y<=5;y++){if(W<520&&y%2)continue;s+=`<text x="${X(y*12)}" y="${H-8}" text-anchor="middle">${L==='ar'?`السنة ${y}`:`Year ${y}`}</text>`}
 const line=f=>Array.from({length:mx+1},(_,m)=>`${X(m)},${Y(f(m))}`).join(' ');
 s+=`<polyline points="${line(m=>sub*m)}" fill="none" stroke="var(--red)" stroke-width="3"/><polyline points="${line(m=>hw+pm*m)}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
 if(be!==null&&be<=mx)s+=`<circle cx="${X(be)}" cy="${Y(sub*be)}" r="6" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`;
