@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secure home cloud</title>
-<meta name="claude:search" content="A bilingual Arabic and English interactive website for a secure network design project: a private personal cloud built with a Raspberry Pi 4 and Nextcloud on a home network. Visitors send packets through a live network map, switch firewall, VPN and HTTPS on and off, plan hardening controls, replay a trusted-domains fix, copy install commands, compare costs and take a quiz. Navy, steel blue, sky blue and blush pink on white.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318314f'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='none' stroke='%2377afc5' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z' fill='%2328587b'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual Arabic and English interactive website for a secure network design project: a private personal cloud built with a Raspberry Pi 4 and Nextcloud on a home network. Visitors send packets through a live network map, switch firewall, VPN and HTTPS on and off, plan hardening controls, replay a trusted-domains fix, copy install commands, compare costs and take a quiz. Midnight navy with glowing teal, amber warnings and raspberry red on off-white.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f33'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='none' stroke='%232ec4b6' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z' fill='%23f4a261'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
 /* VOICE everyday-technical: a student network project made into a hands-on lab site
    IDEA the home network itself, drawn like a circuit board: traces, pads and a packet you send
    PICTURE live star topology (internet, router, devices, firewall, Raspberry Pi) with switches and a travelling packet
-   COLOUR navy #18314f ground, sky #77afc5 traces, steel blue #28587b for allowed, blush #f3c1c1 for blocked, white page
+   COLOUR midnight navy #0b1f33 ground, glowing teal #2ec4b6 for secure/allowed, amber #f4a261 for warnings, raspberry red #e63946 for blocked, off-white #f5f7fa page
    TYPE IBM Plex Sans Arabic 700/400 for both scripts, IBM Plex Mono for commands
    LAYOUT green hero band: title + figures across the top, network map + switch panel beneath; lab sections below; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1d30);--ink:light-dark(#18314f,#eef4f8);--mut:light-dark(#4b6178,#a9bfd0);--pcb:#18314f;--pcb2:#1f3d61;--gold:#77afc5;--blue:light-dark(#28587b,#77afc5);--red:light-dark(#a84b5b,#f3c1c1);--soft:light-dark(#edf5f8,#142a44);--line:light-dark(#d3e3ec,#2a4868);--card:light-dark(#fff,#132841);--code:#0f2136}
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fa,#071524);--ink:light-dark(#0b1f33,#e8f0f7);--mut:light-dark(#4a5c70,#9fb3c8);--pcb:#0b1f33;--pcb2:#12304d;--teal:#2ec4b6;--amber:#f4a261;--gold:var(--amber);--amber-t:light-dark(#a3500e,#f4a261);--blue:light-dark(#0b7a70,#2ec4b6);--red:light-dark(#c62834,#ff6b74);--soft:light-dark(#e9eff5,#0b1f33);--line:light-dark(#d5dee8,#1d3650);--card:light-dark(#fff,#0d2339);--code:#06121f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -38,34 +38,34 @@ nav.scroll{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:14px}
 nav.scroll a:hover,nav.scroll a.on{background:var(--soft);color:var(--blue)}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.btn:hover{border-color:var(--blue)}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.red{background:#f3c1c1;border-color:#f3c1c1;color:#18314f}
+.btn:hover{border-color:var(--blue)}.btn.pri:hover{box-shadow:0 0 0 4px #2ec4b633,0 0 18px #2ec4b666}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#0b1f33;font-weight:700}
+.btn.red{background:#e63946;border-color:#e63946;color:#fff;font-weight:700}
 .lang{flex:none;background:var(--ink);color:var(--bg);border:0;border-radius:999px}
-button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{background:var(--pcb);color:#ffffff;background-image:radial-gradient(circle at 12% 0%,#28587b 0,transparent 45%)}
-.hero p{color:#d6e4ee}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{background:var(--pcb);color:#ffffff;background-image:radial-gradient(circle at 12% 0%,#2ec4b62e 0,transparent 45%),radial-gradient(circle at 95% 100%,#2ec4b614 0,transparent 40%)}
+.hero p{color:#c9d6e3}
 .htop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:22px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fg{background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px;padding:10px 14px}
-.fg b{display:block;font-size:clamp(22px,3vw,32px);white-space:nowrap;color:var(--gold)}
-.fg span{font-size:14px;color:#d6e4ee}
-.lab{background:#10243b;border:1px solid #28587b;border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
+.fg b{display:block;font-size:clamp(22px,3vw,32px);white-space:nowrap;color:var(--teal);text-shadow:0 0 18px #2ec4b659}
+.fg span{font-size:14px;color:#c9d6e3}
+.lab{background:#081828;border:1px solid #1d3a55;box-shadow:0 0 0 1px #2ec4b614,0 20px 50px #0006;border-radius:22px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}
 .fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg{direction:ltr}
-.lab svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:#eef4f8;paint-order:stroke;stroke:#10243b;stroke-width:4px}
+.lab svg text{font:13px "IBM Plex Sans Arabic",sans-serif;fill:#e8f0f7;paint-order:stroke;stroke:#081828;stroke-width:4px}
 .panel{display:flex;flex-direction:column;gap:8px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:#ffffff0d;cursor:pointer;font-size:15px}
-.sw small{display:block;color:#a9c6d6;font-size:13px;line-height:1.3}
-.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#3e5a78;position:relative;flex:none;cursor:pointer;margin:0}
+.sw small{display:block;color:#9fb3c8;font-size:13px;line-height:1.3}
+.sw input{appearance:none;width:44px;height:26px;border-radius:99px;background:#33475e;position:relative;flex:none;cursor:pointer;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
-.sw input:checked{background:var(--gold)}
+.sw input:checked{background:var(--teal);box-shadow:0 0 10px #2ec4b680}
 .sw input:checked::after{inset-inline-start:21px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .acts .btn{font-size:14px;padding:0 10px}
 .log{grid-column:1/-1;background:#00000040;border-radius:12px;padding:10px 14px;font-size:15px;min-height:52px;display:flex;gap:10px;align-items:center}
 .pill{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff1a}
-.pill.ok{background:#28587b;color:#fff}.pill.bad{background:#f3c1c1;color:#18314f}.pill.warn{background:var(--gold);color:#18314f}
+.pill.ok{background:#2ec4b6;color:#0b1f33}.pill.bad{background:#e63946;color:#fff}.pill.warn{background:#f4a261;color:#0b1f33}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -78,10 +78,10 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 td.g{color:var(--blue);font-weight:500}td.r{color:var(--red)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tab{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--pcb);border-color:var(--pcb);color:#fff}
+.tab[aria-selected=true]{background:light-dark(var(--pcb),var(--teal));border-color:light-dark(var(--pcb),var(--teal));color:light-dark(#fff,#0b1f33)}
 .stack{display:flex;flex-direction:column;gap:6px}
 .layer{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
-.layer[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.layer[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--blue)}
 html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
 .layer b{flex:1}
 .layer .n{font-size:13px;color:var(--mut)}
@@ -91,17 +91,17 @@ html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
 .ctl input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
 .ctl small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-inline-start:6px;white-space:nowrap}
-.tag.d{background:#0082c922;color:var(--blue)}.tag.s{background:#d9b44a33;color:light-dark(#28587b,#9fcadb)}
+.tag.d{background:#2ec4b626;color:var(--blue)}.tag.s{background:#f4a26133;color:light-dark(#8f4510,#f4a261)}
 .thr{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:99px;transition:width .3s}
-.score{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;color:var(--blue)}
+.score{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;color:var(--blue);font-family:"IBM Plex Mono",monospace}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
 .steps button{flex:none}
-.term{background:var(--code);color:#dbeaf2;border-radius:14px;overflow:hidden;border:1px solid #24476b}
-.term .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#16304d;font-size:13px;color:#a9c6d6}
+.term{background:var(--code);color:#d8e6ef;border-radius:14px;overflow:hidden;border:1px solid #1d3a55}
+.term .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0d2339;font-size:13px;color:#9fb3c8}
 .term pre{margin:0;padding:14px 16px;font-size:14px;line-height:1.6;overflow-x:auto;direction:ltr;text-align:left;white-space:pre}
-.term .cp{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #2f5a80;background:transparent;color:#dbeaf2;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
+.term .cp{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a4a6a;background:transparent;color:#d8e6ef;cursor:pointer;font:500 13px "IBM Plex Sans Arabic",sans-serif}
 .shot{width:100%;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .cap{font-size:14px;color:var(--mut);margin-top:6px}
 .note{border-inline-start:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:15px;margin:12px 0}
@@ -109,9 +109,9 @@ html[dir=rtl] .layer[aria-pressed=true]{box-shadow:inset -4px 0 0 var(--blue)}
 .tdr{display:flex;gap:6px;align-items:center;direction:ltr}
 .tdr span{font:14px "IBM Plex Mono",monospace;color:var(--mut);width:3.6em;white-space:nowrap;flex:none}
 input[type=text],input[type=number]{font:16px "IBM Plex Mono",monospace;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-.ncbox{border-radius:16px;padding:22px;text-align:center;background:#28587b;color:#fff;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.ncbox.bad{background:#18314f}
-.ncbox .w{background:#fff;color:#18314f;border-radius:12px;padding:14px 18px;max-width:340px;font-size:15px}
+.ncbox{border-radius:16px;padding:22px;text-align:center;background:linear-gradient(135deg,#0b5f58,#0b7a70);color:#fff;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ncbox.bad{background:#0b1f33;box-shadow:inset 0 0 0 2px #e63946}
+.ncbox .w{background:#fff;color:#0b1f33;border-radius:12px;padding:14px 18px;max-width:340px;font-size:15px}
 .ncbox .url{font:13px "IBM Plex Mono",monospace;opacity:.9;direction:ltr}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .gal figure{flex:0 0 min(320px,80%);scroll-snap-align:start;margin:0}
@@ -126,8 +126,8 @@ input[type=text],input[type=number]{font:16px "IBM Plex Mono",monospace;min-heig
 .q{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
 .q .opts{display:grid;gap:6px;margin-top:8px}
 .q .opts button{text-align:start;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.q .opts button.y{border-color:var(--blue);background:#0082c91a}
-.q .opts button.n{border-color:var(--red);background:#f3c1c155}
+.q .opts button.y{border-color:var(--blue);background:#2ec4b61f}
+.q .opts button.n{border-color:var(--red);background:#e639461a}
 .q .ex{font-size:14px;color:var(--mut);margin-top:8px;min-height:1em}
 .refs li{margin-bottom:8px;font-size:15px}
 dialog{border:0;border-radius:14px;padding:8px;max-width:min(1000px,94vw);background:var(--card)}
@@ -147,7 +147,7 @@ pre,.scroll{overflow-x:auto}
 </head>
 <body>
 <header class="top"><div class="bar">
-<a class="brand" href="#top" aria-label="PiCloud"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#18314f"/><path d="M12 34 32 16l20 18v16H12z" fill="none" stroke="#77afc5" stroke-width="4" stroke-linejoin="round"/><path d="M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z" fill="#28587b"/></svg><span>PiCloud</span></a>
+<a class="brand" href="#top" aria-label="PiCloud"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1f33"/><path d="M12 34 32 16l20 18v16H12z" fill="none" stroke="#2ec4b6" stroke-width="4" stroke-linejoin="round"/><path d="M22 44a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 1 12z" fill="#f4a261"/></svg><span>PiCloud</span></a>
 <nav class="scroll" id="nav">
 <a href="#why"><span class="a">المشكلة</span><span class="e">Problem</span></a>
 <a href="#build"><span class="a">المتطلبات</span><span class="e">Requirements</span></a>
@@ -450,7 +450,7 @@ const qa={};
 /* ---------- network map ---------- */
 const net=$('#net');
 const sw={pf:$('#pf'),fw:$('#fw'),vpn:$('#vpn'),tls:$('#tls')};
-let pkt=null,anim=0,P={};
+let pkt=null,trail=null,anim=0,P={};
 const NODES=[
 {id:'inet',ar:'الإنترنت',en:'Internet',w:[.08,.5],n:[.5,.06]},
 {id:'router',ar:'راوتر المنزل',en:'Home router',w:[.4,.5],n:[.5,.38]},
@@ -460,13 +460,13 @@ const NODES=[
 {id:'fwl',ar:'جدار الحماية',en:'Firewall',w:[.64,.5],n:[.5,.64]},
 {id:'pi',ar:'Raspberry Pi · Nextcloud',en:'Raspberry Pi · Nextcloud',w:[.86,.5],n:[.5,.88]}];
 const ico={
-inet:'<g fill="#18314f"><circle cx="-10" cy="4" r="12"/><circle cx="6" cy="-4" r="15"/><circle cx="18" cy="6" r="10"/><rect x="-22" y="4" width="50" height="12" rx="6"/></g>',
-router:'<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#28587b" stroke="#77afc5"/><path d="M-14-8v-14M14-8v-14" stroke="#77afc5" stroke-width="3"/><circle cx="-12" cy="2" r="2.5" fill="#77afc5"/><circle cx="-4" cy="2" r="2.5" fill="#77afc5"/>',
-laptop:'<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#1f3d61" stroke="#a9c6d6"/><path d="M-24 10h48l-4 6h-40z" fill="#a9c6d6"/>',
-phone:'<rect x="-10" y="-18" width="20" height="36" rx="4" fill="#1f3d61" stroke="#a9c6d6"/><circle cy="12" r="2" fill="#a9c6d6"/>',
-tablet:'<rect x="-16" y="-20" width="32" height="40" rx="4" fill="#1f3d61" stroke="#a9c6d6"/><circle cy="15" r="2" fill="#a9c6d6"/>',
+inet:'<g fill="#2a4a6a"><circle cx="-10" cy="4" r="12"/><circle cx="6" cy="-4" r="15"/><circle cx="18" cy="6" r="10"/><rect x="-22" y="4" width="50" height="12" rx="6"/></g>',
+router:'<rect x="-24" y="-8" width="48" height="20" rx="5" fill="#12304d" stroke="#2ec4b6"/><path d="M-14-8v-14M14-8v-14" stroke="#2ec4b6" stroke-width="3"/><circle cx="-12" cy="2" r="2.5" fill="#2ec4b6"/><circle cx="-4" cy="2" r="2.5" fill="#f4a261"/>',
+laptop:'<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#12304d" stroke="#9fb3c8"/><path d="M-24 10h48l-4 6h-40z" fill="#9fb3c8"/>',
+phone:'<rect x="-10" y="-18" width="20" height="36" rx="4" fill="#12304d" stroke="#9fb3c8"/><circle cy="12" r="2" fill="#9fb3c8"/>',
+tablet:'<rect x="-16" y="-20" width="32" height="40" rx="4" fill="#12304d" stroke="#9fb3c8"/><circle cy="15" r="2" fill="#9fb3c8"/>',
 fwl:'<path d="M0-22 18-14v10c0 12-8 20-18 25C-10 16-18 8-18-4v-10z"/>',
-pi:'<rect x="-30" y="-20" width="60" height="40" rx="5" fill="#28587b" stroke="#77afc5"/><rect x="-18" y="-10" width="16" height="16" fill="#10243b"/><rect x="6" y="-12" width="18" height="10" fill="#c9ced1"/><rect x="6" y="2" width="18" height="10" fill="#c9ced1"/><g fill="#77afc5">'+Array.from({length:10},(_,i)=>`<rect x="${-26+i*5}" y="-18" width="2.5" height="3"/>`).join('')+'</g>'};
+pi:'<rect x="-30" y="-20" width="60" height="40" rx="5" fill="#0b5f58" stroke="#2ec4b6"/><rect x="-18" y="-10" width="16" height="16" fill="#081828"/><rect x="6" y="-12" width="18" height="10" fill="#c9ced1"/><rect x="6" y="2" width="18" height="10" fill="#c9ced1"/><g fill="#f4a261">'+Array.from({length:10},(_,i)=>`<rect x="${-26+i*5}" y="-18" width="2.5" height="3"/>`).join('')+'</g>'};
 function pos(W,H){const narrow=W<560;const o={};NODES.forEach(n=>{const p=narrow?n.n:n.w;o[n.id]=[p[0]*W,p[1]*H]});return o}
 function drawNet(){
 const W=net.clientWidth,H=net.clientHeight;if(!W)return;P=pos(W,H);
@@ -474,20 +474,20 @@ const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
 const ln=(a,b,st)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" ${st}/>`;
 let s=`<svg viewBox="0 0 ${W} ${H}">`;
 s+=`<g stroke-linecap="round">`;
-s+=ln('laptop','router','stroke="#77afc5" stroke-width="3"')+ln('phone','router','stroke="#77afc5" stroke-width="3" stroke-dasharray="2 7"')+ln('tablet','router','stroke="#77afc5" stroke-width="3" stroke-dasharray="2 7"');
-s+=ln('router','fwl','stroke="#77afc5" stroke-width="4"')+ln('fwl','pi',`stroke="${tls?'#77afc5':'#77afc5'}" stroke-width="4"`);
-s+=ln('inet','router',pf?'stroke="#f3c1c1" stroke-width="4"':'stroke="#5d7a96" stroke-width="2" stroke-dasharray="6 6"');
-if(vpn){const a=P.inet,b=P.router,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*14,oy=dx/l*14;s+=`<line x1="${a[0]+ox}" y1="${a[1]+oy}" x2="${b[0]+ox}" y2="${b[1]+oy}" stroke="#77afc5" stroke-width="7" stroke-opacity=".55"/>`;}
+s+=ln('laptop','router','stroke="#2ec4b6" stroke-width="3"')+ln('phone','router','stroke="#2ec4b6" stroke-width="3" stroke-dasharray="2 7"')+ln('tablet','router','stroke="#2ec4b6" stroke-width="3" stroke-dasharray="2 7"');
+s+=ln('router','fwl','stroke="#2ec4b6" stroke-width="4"')+ln('fwl','pi',`stroke="${tls?'#2ec4b6':'#f4a261'}" stroke-width="4"`);
+s+=ln('inet','router',pf?'stroke="#e63946" stroke-width="4"':'stroke="#5d7a96" stroke-width="2" stroke-dasharray="6 6"');
+if(vpn){const a=P.inet,b=P.router,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ox=-dy/l*14,oy=dx/l*14;s+=`<line x1="${a[0]+ox}" y1="${a[1]+oy}" x2="${b[0]+ox}" y2="${b[1]+oy}" stroke="#2ec4b6" stroke-width="7" stroke-opacity=".55" style="filter:drop-shadow(0 0 6px #2ec4b6)"/>`;}
 s+=`</g>`;
-NODES.forEach(n=>{const[x,y]=P[n.id];let g=ico[n.id];if(n.id==='fwl')g=`<g fill="${fw?'#77afc5':'#3e5a78'}" stroke="${fw?'#d9ecf3':'#5d7a96'}" stroke-width="1.5">${g}</g>`;
+NODES.forEach(n=>{const[x,y]=P[n.id];let g=ico[n.id];if(n.id==='fwl')g=`<g fill="${fw?'#2ec4b6':'#33475e'}" stroke="${fw?'#d5f5f1':'#5d7a96'}" style="${fw?'filter:drop-shadow(0 0 6px #2ec4b699)':''}" stroke-width="1.5">${g}</g>`;
 const ly=n.id==='inet'||n.id==='laptop'||n.id==='phone'?-34:(n.id==='pi'?40:34);
 s+=`<g transform="translate(${x} ${y})">${g}</g><text x="${x}" y="${y+ly}" text-anchor="middle">${esc(n[L])}</text>`});
 const mid=(a,b,t)=>[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2];
-let m=mid('inet','router');s+=`<text x="${m[0]}" y="${m[1]+(W<560?0:-12)}" text-anchor="middle" style="font-size:12px;fill:${pf?'#f3c1c1':'#a9c6d6'}">${esc(pf?(L==='ar'?'منفذ مفتوح':'port open'):(L==='ar'?'NAT يحجب':'NAT blocks'))}</text>`;
-if(vpn){s+=`<text x="${m[0]}" y="${m[1]+(W<560?18:26)}" text-anchor="middle" style="font-size:12px;fill:#77afc5">WireGuard</text>`}
-m=mid('fwl','pi');s+=`<text x="${m[0]}" y="${m[1]-14}" text-anchor="middle" style="font-size:12px;fill:${tls?'#77afc5':'#77afc5'}">${tls?'HTTPS':'HTTP'}</text>`;
-s+=`<circle id="pkt" r="8" fill="#fff" stroke="#77afc5" stroke-width="4" style="display:none"/></svg>`;
-net.innerHTML=s;pkt=net.querySelector('#pkt');
+let m=mid('inet','router');s+=`<text x="${m[0]}" y="${m[1]+(W<560?0:-12)}" text-anchor="middle" style="font-size:12px;fill:${pf?'#ff6b74':'#9fb3c8'}">${esc(pf?(L==='ar'?'منفذ مفتوح':'port open'):(L==='ar'?'NAT يحجب':'NAT blocks'))}</text>`;
+if(vpn){s+=`<text x="${m[0]}" y="${m[1]+(W<560?18:26)}" text-anchor="middle" style="font-size:12px;fill:#2ec4b6">WireGuard</text>`}
+m=mid('fwl','pi');s+=`<text x="${m[0]}" y="${m[1]-14}" text-anchor="middle" style="font-size:12px;fill:${tls?'#2ec4b6':'#f4a261'}">${tls?'HTTPS':'HTTP'}</text>`;
+s+=`<polyline id="trail" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9" style="display:none"/><circle id="pkt" r="8" fill="#fff" stroke="#2ec4b6" stroke-width="4" style="display:none"/></svg>`;
+net.innerHTML=s;pkt=net.querySelector('#pkt');trail=net.querySelector('#trail');
 }
 const roNet=new ResizeObserver(drawNet);roNet.observe(net);
 const logEl=$('#log');
@@ -501,18 +501,18 @@ if(vpn)return['ok',L==='ar'?'محلي ومشفّر، والوصول من الخ�
 return['ok',L==='ar'?'محلي ومشفّر: لا يصل إليه أحد من خارج المنزل.':'Local and encrypted: nobody outside the home can reach it.']}
 function showStatus(){const[c,t]=status();log(c,t)}
 function run(path,steps,end){
-cancelAnimationFrame(anim);if(!pkt)return;pkt.style.display='';
+cancelAnimationFrame(anim);if(!pkt)return;pkt.style.display='';const col=pkt.getAttribute('stroke');pkt.style.filter=`drop-shadow(0 0 8px ${col})`;trail.setAttribute('stroke',col);trail.style.filter=`drop-shadow(0 0 6px ${col}) drop-shadow(0 0 2px ${col})`;trail.style.display='';const done=[P[path[0]]];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seg=reduce?1:650;let i=0,t0=null;
 const frame=ts=>{if(t0===null){t0=ts;if(steps[i])log('',steps[i])}
 const k=Math.min(1,(ts-t0)/seg);const a=P[path[i]],b=P[path[i+1]];
-pkt.setAttribute('cx',a[0]+(b[0]-a[0])*k);pkt.setAttribute('cy',a[1]+(b[1]-a[1])*k);
-if(k>=1){i++;t0=null;if(i>=path.length-1){end();return}}
+const cx=a[0]+(b[0]-a[0])*k,cy=a[1]+(b[1]-a[1])*k;pkt.setAttribute('cx',cx);pkt.setAttribute('cy',cy);trail.setAttribute('points',done.concat([[cx,cy]]).map(p=>p.join(',')).join(' '));
+if(k>=1){done.push(b);i++;t0=null;if(i>=path.length-1){end();return}}
 anim=requestAnimationFrame(frame)};anim=requestAnimationFrame(frame)}
-$('#goLan').onclick=()=>{drawNet();pkt.setAttribute('stroke','#77afc5');
+$('#goLan').onclick=()=>{drawNet();pkt.setAttribute('stroke','#2ec4b6');
 const s=L==='ar'?['الهاتف يرسل الطلب إلى الراوتر','الراوتر يوجّهه داخليًا إلى الـPi','Apache ← PHP ← MariaDB ← مجلد البيانات','تعود الاستجابة إلى الهاتف']:['The phone sends the request to the router','The router forwards it inside the LAN','Apache → PHP → MariaDB → data folder','The response returns to the phone'];
 run(['phone','router','fwl','pi','router','phone'],[s[0],s[1],s[1],s[2],s[3]],()=>{const tls=sw.tls.checked;log(tls?'ok':'warn',L==='ar'?(tls?'تم تقديم الملف عبر HTTPS داخل المنزل.':'تم تقديم الملف، لكن عبر HTTP غير المشفّر.'):(tls?'File served over HTTPS inside the home.':'File served, but over unencrypted HTTP.'))})};
-$('#goNet').onclick=()=>{drawNet();pkt.setAttribute('stroke','#f3c1c1');
+$('#goNet').onclick=()=>{drawNet();pkt.setAttribute('stroke','#e63946');
 const pf=sw.pf.checked,fw=sw.fw.checked,vpn=sw.vpn.checked,tls=sw.tls.checked;
 const s0=L==='ar'?'مهاجم يرسل طلبًا إلى عنوان المنزل العام':'An attacker sends a request to the home\'s public address';
 if(!pf){run(['inet','router'],[s0],()=>log('ok',L==='ar'?(vpn?'توقّف عند الراوتر: لا منافذ مفتوحة، ونفق VPN يقبل فقط من يملك المفتاح.':'توقّف عند الراوتر: لا توجد منافذ مفتوحة، فالـNAT يسقط الطلب.'):(vpn?'Stopped at the router: no open ports, and the VPN only admits key holders.':'Stopped at the router: no open ports, so NAT drops it.')));return}
@@ -541,8 +541,8 @@ $('#layers').onclick=e=>{const b=e.target.closest('.layer');if(!b)return;laySel=
 function renderCtl(){
 $('#ctls').innerHTML=CTL.map(c=>`<label class="ctl"><input type="checkbox" data-id="${c.id}" ${cstate[c.id]?'checked':''}><span><b>${esc(c[L])}</b><span class="tag ${c.on?'d':'s'}">${c.on?(L==='ar'?'مطبّق':'In place'):(L==='ar'?'موصى به':'Recommended')}</span><small>${esc(T(c.s))}</small></span></label>`).join('');
 let tot=0;
-$('#thr').innerHTML=THR.map(t=>{const n=CTL.filter(c=>cstate[c.id]&&c.t.includes(t.id)).length;const v=Math.min(n,2)/2;tot+=v;const col=v>=1?'var(--blue)':v>0?'var(--gold)':'var(--red)';
-return`<div class="thr"><span>${esc(t[L])}</span><div class="meter"><i style="width:${Math.max(v*100,4)}%;background:${col}"></i></div><b style="text-align:end;color:${col}">${v>=1?(L==='ar'?'مغطّى':'Covered'):v>0?(L==='ar'?'جزئي':'Partial'):(L==='ar'?'مكشوف':'Open')}</b></div>`}).join('');
+$('#thr').innerHTML=THR.map(t=>{const n=CTL.filter(c=>cstate[c.id]&&c.t.includes(t.id)).length;const v=Math.min(n,2)/2;tot+=v;const col=v>=1?'var(--teal)':v>0?'var(--amber)':'#e63946',tc=v>=1?'var(--blue)':v>0?'var(--amber-t)':'var(--red)';
+return`<div class="thr"><span>${esc(t[L])}</span><div class="meter"><i style="width:${Math.max(v*100,4)}%;background:${col}"></i></div><b style="text-align:end;color:${tc}">${v>=1?(L==='ar'?'مغطّى':'Covered'):v>0?(L==='ar'?'جزئي':'Partial'):(L==='ar'?'مكشوف':'Open')}</b></div>`}).join('');
 $('#score').textContent=Math.round(tot/THR.length*100)+'%';
 }
 $('#ctls').onchange=e=>{const i=e.target.dataset.id;if(!i)return;cstate[i]=e.target.checked;renderCtl()};
